@@ -1,0 +1,857 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block header %}
+<div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+    <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
+
+        <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
+            <h1 class="page-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">{{ title }}
+            </h1>
+            <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+                <li class="breadcrumb-item text-muted">
+                    <a href="/" class="text-muted text-hover-primary">Home</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <span class="bullet bg-gray-400 w-5px h-2px"></span>
+                </li>
+                <li class="breadcrumb-item text-muted">{{ title }}</li>
+            </ul>
+        </div>
+        <div class="d-flex align-items-center gap-2 gap-lg-3">
+        </div>
+    </div>
+</div>
+{% endblock header %}
+
+{% block content %}
+
+<section class="mt-3">
+    <div class="card shadow-sm card-bordered">
+        <div class="card-header">
+            <h5 class="card-title fw-bold">Daftar Data User</h5>
+            <div class="card-toolbar">
+                <div>
+                    <button type="button" class="btn btn-sm btn-sm btn-primary" data-bs-toggle="modal"
+                        data-bs-target="#modal-add">
+                        <i class="fa fa-plus"></i> Tambah Data
+                    </button>
+                </div>
+                <div class="d-none">
+                    <select class="form-select" id="filter-jenis_dokumen">
+                        <option value="">--Pilih jenis_dokumen--</option>
+                        <option value="cuti">Surat</option>
+                        <option value="sakit">Ijazah</option>
+                        <option value="lembur">Lainnya</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="tab-content" id="tab-contents-list">
+                <table class="table align-middle dataTable table-bordered" id="table">
+                    <thead>
+                        <tr class="bg-light text-dark">
+                            <th class="text-center">No</th>
+                            <th><i class="fas fa-home"></i></th>
+                            <th>Nama</th>
+                            <th>Jabatan</th>
+                            <th>Email/Username</th>
+                            <th class="text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade" id="modal-add" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Tambah Data</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-add-data" onsubmit="addData(event)">
+                    <div class="row">
+                        <div class="col">
+                            <div class="mt-0">
+                                <label class="form-label required" for="first_name">Nama Depan</label>
+                                <input type="text" class="form-control" id="first_name" placeholder="Nama Depan"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="mt-0">
+                                <label class="form-label" for="last_name">Nama Belakang</label>
+                                <input type="text" class="form-control" id="last_name" placeholder="Nama Belakang">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label required" for="email">Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="Email" required>
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label required" for="username">Username</label>
+                        <input type="text" class="form-control" id="username" placeholder="Username" required>
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label required" for="password">Password</label>
+                        <input type="password" class="form-control" id="password" placeholder="Password" required>
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label required" for="jabatan">Jabatan</label>
+                        <select class="form-select" id="jabatan" required>
+                            <option value="">--Pilih Jabatan--</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-xmark me-2"></i>
+                    Tutup
+                </button>
+                <button type="submit" class="btn btn-sm btn-primary" form="form-add-data">
+                    <i class="fas fa-save me-2"></i>
+                    Simpan
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal-edit" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Data</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-edit-data" onsubmit="updateData(event)">
+                    <input type="hidden" id="edit-id">
+
+                    <div class="row">
+                        <div class="col">
+                            <div class="mt-0">
+                                <label class="form-label required" for="edit_first_name">Nama Depan</label>
+                                <input type="text" class="form-control" id="edit_first_name" required>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="mt-0">
+                                <label class="form-label" for="edit_last_name">Nama Belakang</label>
+                                <input type="text" class="form-control" id="edit_last_name">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label required" for="edit_email">Email</label>
+                        <input type="email" class="form-control" id="edit_email" required>
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label required" for="edit_username">Username</label>
+                        <input type="text" class="form-control" id="edit_username" required>
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label" for="edit_password">Password <span class="text-muted">(isi jika ingin
+                                mengganti)</span></label>
+                        <input type="password" class="form-control" id="edit_password">
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label required" for="edit_jabatan">Jabatan</label>
+                        <select class="form-select" id="edit_jabatan" required>
+                            <option value="">--Pilih Jabatan--</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-xmark me-2"></i>
+                    Tutup
+                </button>
+                <button type="submit" class="btn btn-sm btn-primary" form="form-edit-data">
+                    <i class="fas fa-save me-2"></i>
+                    Simpan Perubahan
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade modal-lg" id="modal-detail" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Detail
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-3">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-vertical mb-0">
+                        <tbody>
+                            <tr>
+                                <th>Nama</th>
+                                <td>
+                                    <div class="d-flex">
+                                        <div>
+                                            <img src="" class="rounded-circle me-2" width="40" height="40"
+                                                id="detail_foto" style="object-fit: contain">
+                                        </div>
+
+                                        <div>
+                                            <h5 id="detail_nama" class="d-block"></h5>
+                                            <div class="text-muted">
+                                                <span id="detail_username"></span> |
+                                                <span id="detail_email"></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Jabatan</th>
+                                <td id="detail_jabatan"></td>
+                            </tr>
+                            <tr>
+                                <th>Skills</th>
+                                <td>
+                                    <div id="detail_skills" class="d-flex flex-wrap gap-2">
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Tanggal bergabung</th>
+                                <td id="detail_bergabung"></td>
+                            </tr>
+                            <tr>
+                                <th>Sisa Cuti</th>
+                                <td id="detail_sisa_cuti"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <hr class="my-3" style="color: #bebebe">
+
+                    <div class="accordion accordion-icon-toggle" id="kt_accordion_2">
+                        <div class="mb-5">
+                            <div class="accordion-header py-3 d-flex" data-bs-toggle="collapse"
+                                data-bs-target="#accordion_riwayat_pengajuan">
+                                <span class="accordion-icon">
+                                    <i class="ki-duotone ki-arrow-right fs-4"><span class="path1"></span><span
+                                            class="path2"></span></i>
+                                </span>
+                                <h3 class="fs-4 fw-bold mb-0 ms-4">Riwayat Pengajuan</h3>
+                            </div>
+
+                            <div id="accordion_riwayat_pengajuan" class="fs-6 collapse"
+                                data-bs-parent="#kt_accordion_2">
+                                <div class="mt-5 px-5">
+                                    <ul class="nav nav-tabs my-5" id="myTab" role="tablist">
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link active" id="cuti-tab" data-bs-toggle="tab"
+                                                data-bs-target="#cuti-tab-pane" type="button" role="tab"
+                                                aria-controls="cuti-tab-pane" aria-selected="true">Cuti</button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="sakit-tab" data-bs-toggle="tab"
+                                                data-bs-target="#sakit-tab-pane" type="button" role="tab"
+                                                aria-controls="sakit-tab-pane" aria-selected="false">Sakit</button>
+                                        </li>
+                                        <li class="nav-item" role="presentation">
+                                            <button class="nav-link" id="lembur-tab" data-bs-toggle="tab"
+                                                data-bs-target="#lembur-tab-pane" type="button" role="tab"
+                                                aria-controls="lembur-tab-pane" aria-selected="false">Lembur</button>
+                                        </li>
+                                    </ul>
+                                    <div class="tab-content">
+                                        <div class="tab-pane fade show active" id="cuti-tab-pane" role="tabpanel"
+                                            tabindex="0">
+                                            <table class="table align-middle dataTable table-bordered" id="tableCuti">
+                                                <thead>
+                                                    <tr class="bg-light text-dark">
+                                                        <th class="text-center">No</th>
+                                                        <th>Tanggal Pengajuan</th>
+                                                        <th>Tanggal Mulai</th>
+                                                        <th>Tanggal Selesai</th>
+                                                        <th>Total Hari</th>
+                                                        <th>Status</th>
+                                                    </tr>
+                                                </thead>
+                                            </table>
+                                        </div>
+                                        <div class="tab-pane fade" id="sakit-tab-pane" role="tabpanel" tabindex="0">
+                                            <table class="table align-middle dataTable table-bordered" id="tableSakit">
+                                                <thead>
+                                                    <tr class="bg-light text-dark">
+                                                        <th class="text-center">No</th>
+                                                        <th>Tanggal Pengajuan</th>
+                                                        <th>Tanggal Mulai</th>
+                                                        <th>Tanggal Selesai</th>
+                                                        <th>Total Hari</th>
+                                                        <th>Status</th>
+                                                    </tr>
+                                                </thead>
+                                            </table>
+                                        </div>
+                                        <div class="tab-pane fade" id="lembur-tab-pane" role="tabpanel" tabindex="0">
+                                            <table class="table align-middle dataTable table-bordered" id="tableLembur">
+                                                <thead>
+                                                    <tr class="bg-light text-dark">
+                                                        <th class="text-center">No</th>
+                                                        <th>Tanggal Pengajuan</th>
+                                                        <th>Tanggal Mulai</th>
+                                                        <th>Tanggal Selesai</th>
+                                                        <th>Total Hari</th>
+                                                        <th>Status</th>
+                                                    </tr>
+                                                </thead>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+
+{% block customJs %}
+<script>
+    const API_URL = '/api/v1/profile/';
+    const USER_API_URL = '/api/v1/users/';
+    const ROLE_API_URL = '/api/v1/roles/';
+
+    async function getRoleData() {
+        try {
+            const response = await fetch(ROLE_API_URL);
+            if (!response.ok) {
+                throw new Error('Gagal mengambil data role');
+            }
+
+            const data = await response.json();
+
+            const jabatanSelect = $('#jabatan');
+            jabatanSelect.empty();
+            jabatanSelect.append(`<option value="">--Pilih Jabatan--</option>`);
+
+            const jabatanEditSelect = $('#edit_jabatan');
+            jabatanEditSelect.empty();
+            jabatanEditSelect.append(`<option value="">--Pilih Jabatan--</option>`);
+
+            data.results.forEach(role => {
+                jabatanSelect.append(
+                    `<option value="${role.id}">${role.title}</option>`
+                );
+                jabatanEditSelect.append(
+                    `<option value="${role.id}">${role.title}</option>`
+                );
+            });
+        } catch (error) {
+            console.error('Error saat ambil data jabatan:', error);
+        }
+    }
+
+    $(document).ready(async () => {
+        await getRoleData();
+    });
+
+    const addData = async (e) => {
+        e.preventDefault();
+
+        showSwalLoading();
+
+        const first_name = $('#modal-add #first_name').val();
+        const last_name = $('#modal-add #last_name').val();
+        const email = $('#modal-add #email').val();
+        const username = $('#modal-add #username').val();
+        const password = $('#modal-add #password').val();
+        const role = $('#modal-add #jabatan').val();
+
+        const payload = {
+            first_name: first_name,
+            last_name: last_name,
+            email: email,
+            username: username,
+            password: password,
+            role: role
+        };
+
+        try {
+            const response = await fetch(USER_API_URL, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': CSRF_TOKEN,
+                },
+                body: JSON.stringify(payload),
+            });
+
+            if (!response.ok) {
+                onError(response);
+                return;
+            }
+
+            $('#modal-add input, #modal-add select').val('');
+            $('#modal-add').modal('hide');
+            showSwal('success', 'Berhasil', 'Data karyawan berhasil ditambahkan!');
+            DT.refresh();
+
+        } catch (error) {
+            console.error(error);
+            showSwal('error', 'Gagal', 'Terjadi kesalahan saat menambahkan data.');
+        }
+    };
+
+    const editData = async (id) => {
+        try {
+            const response = await fetch(`${API_URL}${id}/`);
+            if (!response.ok) throw new Error('Gagal mengambil data');
+
+            const data = await response.json();
+
+            $('#edit-id').val(data.vuser.id);
+            $('#edit_first_name').val(data.vuser.first_name);
+            $('#edit_last_name').val(data.vuser.last_name);
+            $('#edit_email').val(data.vuser.email);
+            $('#edit_username').val(data.vuser.username);
+
+            // Isi select jabatan
+            $('#edit_jabatan').val(data.role);
+
+            // Tampilkan modal
+            $('#modal-edit').modal('show');
+        } catch (error) {
+            onError(error);
+        }
+    };
+
+    const getListPengajuan = async (id) => {
+        try {
+            const response = await fetch(`${API_URL}${id}/list_pengajuan/`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': CSRF_TOKEN,
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const data = await response.json();
+            console.log(data);
+            return data;
+        } catch (error) {
+            console.error('Error fetching list_pengajuan:', error);
+            throw error;
+        }
+    };
+
+    let tableCuti = $('#tableCuti').DataTable({
+        data: [],
+        columns: [
+            {
+                title: 'No',
+                className: 'text-center',
+                render: function (data, type, row, meta) {
+                    return meta.row + 1;
+                }
+            },
+            { title: 'Tanggal Pengajuan' },
+            { title: 'Tanggal Mulai' },
+            { title: 'Tanggal Selesai' },
+            { title: 'Total Hari' },
+            { title: 'Status' }
+        ],
+        searching: false,
+        lengthChange: false
+    });
+
+    let tableSakit = $('#tableSakit').DataTable({
+        data: [],
+        columns: [
+            {
+                title: 'No',
+                className: 'text-center',
+                render: function (data, type, row, meta) {
+                    return meta.row + 1;
+                }
+            },
+            { title: 'Tanggal Pengajuan' },
+            { title: 'Tanggal Mulai' },
+            { title: 'Tanggal Selesai' },
+            { title: 'Total Hari' },
+            { title: 'Status' }
+        ],
+        searching: false,
+        lengthChange: false
+    });
+
+    let tableLembur = $('#tableLembur').DataTable({
+        data: [],
+        columns: [
+            {
+                title: 'No',
+                className: 'text-center',
+                render: function (data, type, row, meta) {
+                    return meta.row + 1;
+                }
+            },
+            { title: 'Tanggal Pengajuan' },
+            { title: 'Tanggal Mulai' },
+            { title: 'Tanggal Selesai' },
+            { title: 'Total Hari' },
+            { title: 'Status' }
+        ],
+        searching: false,
+        lengthChange: false
+    });
+
+
+    /*
+    tableCuti, tableSakit, tableLembur
+    generate table menggunakan datatable based on data dari getListPengajuan
+    */
+
+    const detailData = async (id) => {
+        try {
+            const response = await fetch(`${API_URL}${id}/`);
+            if (!response.ok) throw new Error('Gagal mengambil data');
+
+            const data = await response.json();
+
+            $('#detail_foto').attr('src', data.avatar || 'https://via.placeholder.com/150x150?text=No+Foto');
+
+            $('#detail_nama').text(`${data.vuser.name}`);
+
+            $('#detail_username').text(data.vuser.username);
+            $('#detail_email').text(data.vuser.email);
+
+            $('#detail_jabatan').text(data.role_name);
+
+            const tanggal = data.vuser.date_joined
+                ? new Date(data.vuser.date_joined).toLocaleDateString('id-ID', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                })
+                : '-';
+
+            $('#detail_bergabung').text(tanggal);
+            $('#detail_sisa_cuti').text(data.total_cuti || '-');
+
+            // Clear existing skills
+            const skillsContainer = document.getElementById('detail_skills');
+            skillsContainer.innerHTML = '';
+
+            console.log(data.skills);
+            console.log(Array.isArray(data.skills));
+
+            // Add new skills
+            if (data.skills && Array.isArray(data.skills)) {
+                data.skills.forEach(skill => {
+                    const badge = document.createElement('span');
+                    badge.className = 'badge bg-primary text-white';
+                    badge.textContent = skill;
+                    skillsContainer.appendChild(badge);
+                });
+            } else {
+                skillsContainer.innerHTML = '-';
+            }
+
+            if (data.skills.length == 0) {
+                skillsContainer.innerHTML = '-';
+            }
+
+            const listPengajuan = await getListPengajuan(id);
+
+            console.log(listPengajuan);
+
+            const cutiData = [];
+            if (listPengajuan.results.cuti) {
+                for (const jenis in listPengajuan.results.cuti) {
+                    console.log(listPengajuan.results.cuti[jenis]);
+                    listPengajuan.results.cuti[jenis].forEach(row => {
+                        cutiData.push([
+                            0,
+                            row.created_at || '-',
+                            row.date_start || '-',
+                            row.date_end || '-',
+                            row.total_hari || '-',
+                            row.status || '-',
+                        ]);
+                    });
+                }
+            }
+
+            // Update table
+            tableCuti.clear();
+            if (cutiData.length > 0) {
+                console.log(cutiData);
+                tableCuti.rows.add(cutiData);
+            }
+            tableCuti.draw();
+
+            // Table Sakit
+            const sakitData = [];
+            if (listPengajuan.results.cuti && listPengajuan.results.cuti['sakit']) {
+                listPengajuan.results.cuti['sakit'].forEach(row => {
+                    sakitData.push([
+                        row.tanggal || '-',
+                        row.status || '-',
+                    ]);
+                });
+            }
+            tableSakit.clear();
+            if (sakitData.length > 0) {
+                tableSakit.rows.add(sakitData);
+            }
+            tableSakit.draw();
+
+            // Table Lembur
+            const lemburData = [];
+            if (Array.isArray(listPengajuan.results.lembur)) {
+                listPengajuan.results.lembur.forEach(row => {
+                    lemburData.push([
+                        row.tanggal || '-',
+                        row.durasi || '-', // pastikan field sesuai
+                        row.status || '-',
+                    ]);
+                });
+            }
+            tableLembur.clear();
+            if (lemburData.length > 0) {
+                tableLembur.rows.add(lemburData);
+            }
+            tableLembur.draw();
+
+            // Tampilkan modal
+            $('#modal-detail').modal('show');
+        } catch (error) {
+            onError(error);
+        }
+    };
+
+    const updateData = async (e) => {
+        e.preventDefault();
+
+        const id = $('#edit-id').val();
+        const formData = new FormData();
+
+        // Ambil dan append semua field satu per satu
+        formData.append('username', $('#edit_username').val());
+        formData.append('first_name', $('#edit_first_name').val());
+        formData.append('last_name', $('#edit_last_name').val());
+        formData.append('email', $('#edit_email').val());
+
+        const password = $('#edit_password').val();
+        if (password) {
+            formData.append('password', password);
+        }
+
+        // 'jabatan' disamakan dengan field 'role' di backend
+        formData.append('role', $('#edit_jabatan').val());
+
+        // Append file foto dan ttd kalau ada
+        const foto = $('#edit_foto')[0].files[0];
+        if (foto) {
+            formData.append('foto', foto);
+        }
+
+        const ttd = $('#edit_ttd')[0].files[0];
+        if (ttd) {
+            formData.append('ttd', ttd);
+        }
+
+        try {
+            const response = await fetch(`${USER_API_URL}${id}/`, {
+                method: 'PATCH',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRFToken': CSRF_TOKEN,
+                },
+                body: formData
+            });
+
+            if (!response.ok) throw new Error('Gagal update data');
+
+            const result = await response.json();
+            $('#modal-edit').modal('hide');
+            DT.refresh();
+        } catch (error) {
+            onError(error);
+        }
+    };
+
+    const hapusData = async (id) => {
+        const confirmation = await showSwalConfirm('Apakah anda yakin', `Data <b>pengguna</b> akan dihapus!`);
+
+        if (!confirmation.isConfirmed) return;
+
+        showSwalLoading();
+
+        try {
+            const response = await fetch(`${API_URL}${id}/`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                },
+            });
+
+            if (!response.ok) {
+                onError(response);
+                return;
+            }
+
+            showSwal('success', 'Berhasil', 'Data pengguna <b>berhasil</b> dihapus!');
+
+            DT.refresh();
+        } catch (error) {
+            onError(error);
+        }
+    };
+
+    const printProfile = async (id) => {
+        try {
+            showSwalLoading();
+            const apiUrl = `${API_URL}${id}/generate_pdf/`;
+            const response = await fetch(apiUrl);
+
+            if (!response.ok) {
+                throw new Error('Failed to generate PDF');
+            }
+
+            // Get the filename from the Content-Disposition header
+            const contentDisposition = response.headers.get('Content-Disposition');
+            let filename = 'profile.pdf';
+            if (contentDisposition) {
+                const filenameMatch = contentDisposition.match(/filename="(.+)"/);
+                if (filenameMatch) {
+                    filename = filenameMatch[1];
+                }
+            }
+
+            // Convert response to blob
+            const blob = await response.blob();
+
+            // Create download link
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+
+            // Trigger download
+            document.body.appendChild(link);
+            link.click();
+
+            // Cleanup
+            document.body.removeChild(link);
+            window.URL.revokeObjectURL(url);
+            Swal.close();
+        } catch (error) {
+            console.error('Error downloading PDF:', error);
+            showSwal("error", "Error", "Gagal mengunduh PDF");
+        }
+    };
+
+    const DT = function () {
+        let table, dtTable = null;
+
+        const formatDate = (date) => moment(date).format('DD-MM-YYYY HH:mm:ss');
+
+        const initTable = function () {
+            const tableId = '#table';
+            const apiUrl = `${API_URL}?format=datatables`;
+
+            const tempTable = $(tableId).DataTable({
+                searchDelay: 500,
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    url: apiUrl,
+                },
+                columns: [
+                    { data: null, className: 'text-center', render: (data, type, row, meta) => meta.row + 1 },
+                    {
+                        data: 'avatar', className: 'text-center', render: (data, type, row, meta) => {
+                            return `<img src="${data}" alt="Foto" class="img-fluid rounded-circle border-secondary" style="width: 50px; height: 50px; object-fit: contain">`;
+                        }
+                    },
+                    { data: 'vuser.name', className: 'text-center', render: (data, type, row, meta) => data },
+                    { data: 'role_name', className: 'text-center text-capitalize', render: (data, type, row, meta) => data },
+                    //{ data: 'belongsto', className: 'text-center', render: (data, type, row, meta) => data },
+                    {
+                        data: 'vuser.email', className: 'text-center', render: (data, type, row, meta) => {
+                            const username = row.vuser.username;
+                            return `${data}<br>- ${username}`;
+                        }
+                    },
+                    {
+                        data: 'id', className: 'text-center', render: function (data, type, row, meta) {
+                            const obj = row;
+
+                            return `
+                            <div class="">
+                                <a href="javascript:;" class="badge d-block mb-1 bg-primary text-white" onclick="detailData(${row.id})">
+                                    <i class="fas text-white fa-eye me-2"></i>
+                                    Detail
+                                </a>
+                                <a href="javascript:;" class="badge d-block mb-1 bg-warning text-white" onclick="printProfile(${row.id})">
+                                    <i class="fas text-white fa-print me-2"></i>
+                                    Cetak Profil
+                                </a>
+                                    <a href="javascript:;" class="badge d-block mb-1 bg-success text-white" onclick="editData(${row.id})">
+                                    <i class="fas text-white fa-edit me-2"></i>
+                                    Edit
+                                </a>
+                                <a href="javascript:;" class="badge d-block mb-1 bg-danger text-white" onclick="hapusData(${row.id})">
+                                    <i class="fas text-white fa-trash-alt me-2"></i>
+                                    Hapus
+                                </a>
+                            </div>
+                        `;
+                        }
+                    },
+                ]
+            });
+
+            dtTable = tempTable;
+            table = tempTable.$;
+            dtTable.on('draw', () => KTMenu.createInstances());
+        };
+
+        return {
+            init: () => initTable(),
+            refresh: () => dtTable.ajax.reload()
+        };
+    }();
+
+    KTUtil.onDOMContentLoaded(() => DT.init());
+</script>
+{% endblock %}

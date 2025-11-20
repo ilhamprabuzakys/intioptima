@@ -1,0 +1,469 @@
+{% extends layout %}
+
+{% load utils %}
+{% load i18n %}
+
+{% block hero %}
+{% include "pages/landing/index/partials/_starting_activities.html" %}
+{% include "pages/landing/index/partials/_hero.html" %}
+{% endblock hero %}
+
+{% block css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.2.0/css/glide.core.min.css" integrity="sha512-YQlbvfX5C6Ym6fTUSZ9GZpyB3F92hmQAZTO5YjciedwAaGRI9ccNs4iw2QTCJiSPheUQZomZKHQtuwbHkA9lgw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.2.0/css/glide.theme.min.css" integrity="sha512-wCwx+DYp8LDIaTem/rpXubV/C1WiNRsEVqoztV0NZm8tiTvsUeSlA/Uz02VTGSiqfzAHD4RnqVoevMcRZgYEcQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Glide.js/3.2.0/glide.min.js" integrity="sha512-IkLiryZhI6G4pnA3bBZzYCT9Ewk87U4DGEOz+TnRD3MrKqaUitt+ssHgn2X/sxoM7FxCP/ROUp6wcxjH/GcI5Q==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<style>
+    :root {
+        --carousel-bg-color: #000;
+        --carousel-item-height: 550px;
+        --carousel-item-object-fit: contain;
+    }
+
+    .carousel-inner {
+        background-color: var(--carousel-bg-color);
+    }
+
+    .carousel-item img {
+        height: var(--carousel-item-height);
+        width: -moz-available;
+        width: -webkit-fill-available;
+        width: fill-available;
+        object-fit: var(--carousel-item-object-fit);
+    }
+
+    #modalImage {
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    #imageModal.show #modalImage {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+</style>
+{% endblock css %}
+
+{% block content %}
+
+<section>
+    <section id="berita-utama-section" class="customer-review-tab ptb-120 d-none  position-relative z-2" style="background: url('assets/assets/home/img/shape/color-particles-2.svg')no-repeat center top">
+        <div class="container">
+            <div class="row justify-content-center align-content-center">
+                <div class="col-md-10 col-lg-6">
+                    <div class="section-heading mb-4 text-center">
+                        <h6 class="text-success text-primary">In Memory of Our Great Leader</h6>
+                        <h2>Ir. Muhamad Rachmat Gunawan, M.T</h2>
+                        <h7 class="fw-bold text-primary">Director of PT Infiniti Putera Omega & Commisioner of PT Inti Optima Teknologi</h7>
+                        <!-- <p class="fs-5">Semoga amal ibadah beliau diterima di sisi-Nya, dan keluarga yang ditinggalkan diberi ketabahan serta kekuatan.</p> -->
+
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-8 col-sm-10">
+                    <div id="kantorImages" class="carousel slide" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            {% for number in 12|times %}
+                            <button type="button" data-bs-target="#kantorImages" data-bs-slide-to="{{ number }}" {% if number == 0 %}
+                            class="active"
+                            {% endif %} aria-current="true" aria-label="Slide {{ number }}"></button>
+                            {% endfor %}
+                        </div>
+
+                        <div class="carousel-inner rounded">
+                            {% for number in 12|times %}
+                            <div class="carousel-item px-5 {% if number == 0 %}
+                              active
+
+                            {% endif %}">
+                                <img src='/assets/assets/images/people/rachmat/foto-{{ number|add:"1" }}.jpeg' alt="Gambar ">
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#kantorImages" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#kantorImages" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-8 col-md-8 col-sm-10 mt-2">
+                    <div class="condolence-message text-center">
+                        <p class="fs-5 my-2 fw-semibold">28 April 1972 - 28 Mei 2025</p>
+                        <p class="fs-5"><em>"A leader’s legacy is not in command alone,
+                            but in the inspiration they sow,
+                            the guidance they tender,
+                            and the hope they kindle with every step along the way."</em></p>
+                        <!-- <p class="fs-5"><em>"Seorang pemimpin bukan hanya yang mengatur,
+                        tapi yang menginspirasi, membimbing, dan memberi harapan
+                        dalam setiap langkah perjalanan."</em></p> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kartu-ucapan-section" class="customer-review-tab d-none ptb-120  position-relative z-2" style="background: url('assets/assets/home/img/shape/color-particles-2.svg')no-repeat center top">
+        <div class="container">
+            <div class="row justify-content-center align-content-center">
+                <div class="col-md-10 col-lg-6">
+                    <div class="section-heading text-center">
+                        <h4 class="h5 text-warning text-primary">Our Message</h4>
+                        <h2>{% trans "Apa Yang Baru Dari Kami" %}</h2>
+                        <p>{% trans "Berikut merupakan apa yang baru dari perusahaan kami" %}.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-auto">
+                    <div class="card">
+                        <div class="card-body">
+                            <img src="{% static 'assets/images/highlight/IDUL_ADHA_1446.png' %}" alt="" class="img-fluid" style="height: 60dvh">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <hr>
+
+    <!--service section start-->
+    <section class="sc-service-section ptb-120 bg-white overflow-hidden position-relative z-1">
+        <span class="sc-shape-gradient sc-shape-gradient-1 position-absolute z--1"></span>
+        <span class="sc-shape-gradient sc-shape-gradient-2 position-absolute z--1"></span>
+        <span class="sc-shape-gradient sc-shape-gradient-3 position-absolute z--1"></span>
+        <div class="container">
+            <div class="row align-items-center justify-content-center justify-content-lg-between g-4">
+                <div class="col-lg-6 col-md-8">
+                    <div class="section-title text-center text-lg-start">
+                        <h2 class="sc-heading-color mb-0">{% trans "Layanan Yang Kami Berikan" %}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5">
+                <div class="row justify-content-cetner g-4 justify-content-center">
+                    <div class="col-xxl-3 col-xl-4 col-md-6">
+                        <div class="sc-service-card bg-white rounded">
+                            <a href="javascript::">
+                                <h5 class="sc-heading-color mb-3">{% trans "IT Consultation" %}</h5>
+                            </a>
+                            <p class="mb-30">{% trans "Kami menyediakan layanan untuk konsultasi terkait seputar bidang IT untuk mengatasi masalah yang ada." %}</p>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <img src="{% static 'assets/home/img/software-company/icon-1.png' %}" alt="icon" class="img-fluid feature-icon">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-xl-4 col-md-6">
+                        <div class="sc-service-card bg-white rounded">
+                            <a href="javascript::">
+                                <h5 class="sc-heading-color mb-3">{% trans "Software Development" %}</h5>
+                            </a>
+                            <p class="mb-30">{% trans "Kami menyediakan layanan untuk pengembangan perangkat lunak, seperti pembuatan aplikasi web dan mobile." %}</p>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <img src="{% static 'assets/home/img/software-company/icon-2.png' %}" alt="icon" class="img-fluid feature-icon">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-xl-4 col-md-6">
+                        <div class="sc-service-card bg-white rounded">
+                            <a href="javascript::">
+                                <h5 class="sc-heading-color mb-3">{% trans "Hardware Development" %}</h5>
+                            </a>
+                            <p class="mb-30">{% trans "Kami menyediakan layanan untuk pengembangan peralatan perangkat keras atau hardware." %}</p>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <img src="{% static 'assets/home/img/software-company/icon-2.png' %}" alt="icon" class="img-fluid feature-icon">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-xl-4 col-md-6">
+                        <div class="sc-service-card bg-white rounded">
+                            <a href="javascript::">
+                                <h5 class="sc-heading-color mb-3">{% trans "Data Scraping" %}</h5>
+                            </a>
+                            <p class="mb-30">{% trans "Kami menyediakan layanan data scraping untuk meningkatkan profit bisnis anda." %}</p>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <img src="{% static 'assets/home/img/software-company/icon-3.png' %}" alt="icon" class="img-fluid feature-icon">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xxl-3 col-xl-4 col-md-6">
+                        <div class="sc-service-card bg-white rounded">
+                            <a href="javascript::">
+                                <h5 class="sc-heading-color mb-3">{% trans "Integrasi AI" %}</h5>
+                            </a>
+                            <p class="mb-30">{% trans "Kami menyediakan layanan untuk integrasi AI yang canggih terhadap perangkat lunak untuk meningkatkan profit bisnis anda." %}</p>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <img src="{% static 'assets/home/img/software-company/icon-4.png' %}" alt="icon" class="img-fluid feature-icon">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> <!--service section end-->
+
+    <hr>
+
+    <!--feature promo section start-->
+    <section class="feature-promo ptb-120 bg-white">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-10">
+                    <div class="section-heading text-center">
+                        <h2>{% trans "Semua fitur yang anda butuhkan <br><b>Ada</b> disini!" %}</h2>
+                        <p>{% trans "Kembangkan ide-ide utama secara kredibel dibandingkan area tema strategis yang bersifat langsung dan sederhana yang didistribusikan untuk kesiapan web yang berdiri sendiri.." %}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="single-feature-promo p-lg-5 p-4 text-center mt-3">
+                        <div class="feature-icon icon-center pb-5 rounded-custom bg-primary">
+                            <i class="fas fa-bolt fa-2x text-white"></i>
+                        </div>
+                        <div class="feature-info-wrap">
+                            <h3 class="h5">{% trans "Good Performance" %}</h3>
+                            <p>{% trans "Layanan atau produk yang kami berikan selalu memiliki kualitas performa yang optimal." %}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="single-feature-promo p-lg-5 p-4 text-center mt-3">
+                        <div class="feature-icon icon-center pb-5 rounded-custom bg-danger">
+                            <i class="fas fa-lock fa-2x text-white"></i>
+                        </div>
+                        <div class="feature-info-wrap">
+                            <h3 class="h5">{% trans "Highly Secure" %}</h3>
+                            <p>{% trans "Keamanan yang <b>tidak diragukan</b> lagi, dikarenakan <b>Keamanan</b> salah satu aspek penting yang kami selalu perhatikan. " %}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="single-feature-promo p-lg-5 p-4 text-center mt-3">
+                        <div class="feature-icon icon-center pb-5 rounded-custom bg-dark">
+                            <i class="fas fa-code fa-2x text-white"></i>
+                        </div>
+                        <div class="feature-info-wrap">
+                            <h3 class="h5">{% trans "Fast Development" %}</h3>
+                            <p>{% trans "Proses pengembangan yang <b>cepat</b> dan <b>efektif</b> untuk menghasilkan produk yang <b>siap pakai</b> dalam waktu yang cepat. " %}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> <!--feature promo section end-->
+
+    <hr>
+
+    <section class="feature-section pt-60 pb-120">
+        <div class="container">
+            <div class="row align-items-lg-center justify-content-between">
+                <div class="col-lg-5 order-lg-2 mb-7 mb-lg-0">
+                    <div class="mb-4" data-aos="fade-up">
+                        <h2>{% trans "Mengapa Anda Memilih Kami?" %}</h2>
+                        <p>{% trans "Pada zaman era maraknya teknologi ini, hampir semua hal disekitar kita sudah mulai dapat diadaptasikan/digitalisasikan sehingga dapat memudahkan hidup manusia, mulai dari konstruksi, sistem pendidikan, sistem perkantoran hingga kesehatan. " %}</p>
+                    </div>
+                    <ul class="list-unstyled d-flex flex-wrap list-two-col mt-5" data-aos="fade-up" data-aos-delay="50">
+                        <li>
+                            <span class="d-block mb-4"><i class="fas fa-user fa-2x text-primary"></i></span>
+                            <h3 class="h5">{% trans "Kenyamanan Pengguna" %}</h3>
+                            <p>{% trans "Dengan digitalisasikan suatu kepentingan akan menjadi lebih memudahkan pekerjaan anda." %}</p>
+                        </li>
+                        <li>
+                            <span class="d-block mb-4"><i class="fas fa-clock fa-2x text-primary"></i></span>
+                            <h3 class="h5">{% trans "Kecepatan" %}</h3>
+                            <p>{% trans "Waktu yang dibutuhkan untuk menyelesaikan suatu pekerjaan akan menjadi lebih cepat dari pada sebelumnya. " %}</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-6 order-lg-1">
+                    <div class="pr-lg-4">
+                        <div class="bg-light-subtle text-center rounded-custom overflow-hidden p-lg-5 p-3 mx-lg-auto" data-aos="fade-up" data-aos-delay="50">
+                            <img src="{% static 'assets/images/products/sosmed2.png' %}" alt="" class="img-fluid">
+                            <div class="position-absolute bg-primary-dark z--1 dot-mask dm-size-16 dm-wh-350 top--40 left--40 top-left"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> <!--feature section end-->
+
+    <hr>
+
+    <!--work process section start-->
+    <section class="work-process ptb-120">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-10 col-lg-6">
+                    <div class="section-heading text-center" data-aos="fade-up">
+                        <h4 class="h5 text-primary">{% trans "Process" %}</h4>
+                        <h2>{% trans "Cara Kerja Layanan Kami" %}</h2>
+                        <p>{% trans "Berikut merupakan proses dari alur kerja kami dalam menyajikan suatu produk/layanan. " %}</p>
+                    </div>
+                </div>
+            </div>
+            <img src="{% static 'assets/home/img/software-company/line-doted-cr.png' %}" alt="not found" class="img-fluid mt-40 mb-4 line-doted" style="margin-left: 9rem">
+            <div class="row d-flex align-items-center">
+                <div class="col-md-6 col-lg-3">
+                    <div class="process-card text-center px-4 py-lg-5 py-4 rounded-custom shadow-hover mb-3 mb-lg-0" data-aos="fade-up" data-aos-delay="50">
+                        <div class="process-icon border border-light bg-custom-light rounded-custom p-3">
+                            <span class="h2 mb-0 text-primary fw-bold">1</span>
+                        </div>
+                        <h3 class="h5">{% trans "Penelitian" %}</h3>
+                        <p class="mb-0">{% trans "Kami melakukan penelitian terlebih dahulu mengenai apa saja yang dibutuhkan untuk proses desain suatu produk selanjutnya." %}</p>
+                    </div>
+                </div>
+                <div class="dots-line first"></div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="process-card text-center px-4 py-lg-5 py-4 rounded-custom shadow-hover mb-3 mb-lg-0" data-aos="fade-up" data-aos-delay="100">
+                        <div class="process-icon border border-light bg-custom-light rounded-custom p-3">
+                            <span class="h2 mb-0 text-primary fw-bold">2</span>
+                        </div>
+                        <h3 class="h5">{% trans "Desain" %}</h3>
+                        <p class="mb-0">{% trans "Pada tahap ini kami akan memulai mendesain suatu rancangan yang akan dipakai dalam proses pengembangan." %}</p>
+                    </div>
+                </div>
+                <div class="dots-line first"></div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="process-card text-center px-4 py-lg-5 py-4 rounded-custom shadow-hover mb-3 mb-lg-0 mb-md-0" data-aos="fade-up" data-aos-delay="150">
+                        <div class="process-icon border border-light bg-custom-light rounded-custom p-3">
+                            <span class="h2 mb-0 text-primary fw-bold">3</span>
+                        </div>
+                        <h3 class="h5">{% trans "Pengembangan" %}</h3>
+                        <p class="mb-0">{% trans "Proses pengembangan dilakukan sesuai dengan data-data yang sudah kami dapatkan dan mengacu kepada rancangan yang sudah kami desain sebelumnya." %}</p>
+                    </div>
+                </div>
+                <div class="dots-line first"></div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="process-card text-center px-4 py-lg-5 py-4 rounded-custom shadow-hover mb-0" data-aos="fade-up" data-aos-delay="200">
+                        <div class="process-icon border border-light bg-custom-light rounded-custom p-3">
+                            <span class="h2 mb-0 text-primary fw-bold">4</span>
+                        </div>
+                        <h3 class="h5">{% trans "Testing" %}</h3>
+                        <p class="mb-0">{% trans "Pada tahap terakhir kami akan melakukan proses uji pengembangan agar produk yang dibuat dapat sesuai dengan standard kami." %}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> <!--work process section end-->
+
+    <hr>
+
+    <!--cat subscribe start-->
+    <section class="cta-subscribe bg-light ptb-120 position-relative overflow-hidden">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 col-md-10">
+                    <div class="subscribe-info-wrap text-center position-relative z-2">
+                        <div class="section-heading" data-aos="fade-up">
+                            <h4 class="h5 text-warning">{% trans "Let's Try!" %}</h4>
+                            <h2>{% trans "Konsultasikan Permasalahan Anda" %}</h2>
+                            <p>{% trans "Konsultasikan permasalahan anda di bidang digitalasi secara gratis kepada kami saat ini juga!" %}</p>
+                        </div>
+                        <div class="form-block-banner mw-60 m-auto mt-5" data-aos="fade-up" data-aos-delay="50">
+                            <a href="javascript:;" class="btn btn-success" onclick="shareToWhatsApp()">
+                                <i class="fab fa-whatsapp me-2"></i>
+                                {% trans "Hubungi Kami" %}
+                            </a>
+                        </div>
+                        <ul class="nav justify-content-center subscribe-feature-list mt-4" data-aos="fade-up" data-aos-delay="100">
+                            <li class="nav-item">
+                                <span><i class="far fa-check-circle text-primary me-2"></i>{% trans "Konsultasi Gratis" %}</span>
+                            </li>
+                            <li class="nav-item">
+                                <span><i class="far fa-check-circle text-primary me-2"></i>{% trans "Fleksibel" %}</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-circle rounded-circle circle-shape-3 position-absolute bg-dark-light left-5"></div>
+            <div class="bg-circle rounded-circle circle-shape-1 position-absolute bg-warning right-5"></div>
+        </div>
+    </section>
+    <!--cat subscribe end-->
+</section>
+
+{% endblock content %}
+
+{% block modal %}
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content bg-transparent border-0">
+            <div class="modal-header border-0">
+                <button type="button" class="btn-close bg-danger" data-bs-dismiss="modal" aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body p-0 text-center">
+                <img id="modalImage" src="" class="img-fluid rounded shadow" alt="Full Size">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% endblock modal %}
+
+
+{% block js %}
+<script>
+    const { ref, reactive, onMounted, createApp } = Vue;
+
+    function App() {
+        const self = this;
+
+        self.data = ref([]);
+
+        onMounted(async () => {
+            const response = await axios.get('/assets/data/activities.json');
+            self.data.value = response.data;
+        });
+
+        return reactive(self);
+    }
+
+    const app = createApp({
+        delimiters: VUE_DELIMITERS,
+        setup() {
+            return new App();
+        }
+    });
+
+    $(() => {
+        const activitiesSwiper = new Swiper('.activitiesSwiper', {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            breakpoints: {
+                768: {
+                    slidesPerView: 1
+                },
+                1024: {
+                    slidesPerView: 1
+                }
+            },
+            navigation: {
+                nextEl: '.swiper-button-next',
+                prevEl: '.swiper-button-prev'
+            }
+        });
+
+        $('.activitiesSwiper').on('click', '.article-img', function (e) {
+            e.preventDefault();
+            console.log('Klik gambar');
+
+            const src = $(this).find('img').attr('src');
+            $('#modalImage').attr('src', src);
+            $('#imageModal').modal('show');
+        });
+
+
+    });
+</script>
+
+{% include "layout/partials/landing-layout/components.html" %}
+{% endblock js %}

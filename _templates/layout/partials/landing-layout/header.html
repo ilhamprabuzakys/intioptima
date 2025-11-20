@@ -1,0 +1,129 @@
+{% load static %}
+{% load i18n %}
+
+<header class="main-header position-absolute w-100" style="overflow-x: hidden">
+    <nav class="navbar navbar-expand-xl navbar-dark sticky-header z-10">
+        <div class="container d-flex align-items-center justify-content-lg-between position-relative">
+            <a href="/" class="navbar-brand d-flex align-items-center mb-md-0 text-decoration-none">
+                <img src="{% static 'assets/images/LOGO.png' %}" alt="logo" class="img-fluid logo-white"
+                    style="width: 50px" />
+                <span class="ms-3 text-white logo-text logo-text-white fw-bold text-uppercase">Inti Optima
+                    Teknologi</span>
+                <img src="{% static 'assets/images/LOGO.png' %}" alt="logo" class="img-fluid logo-color"
+                    style="width: 50px" />
+                <span class="ms-3 logo-text logo-text-color fw-bold text-uppercase d-none">Inti Optima Teknologi</span>
+            </a>
+            <a class="navbar-toggler position-absolute text-success right-0 border-0" href="#offcanvasWithBackdrop">
+                <i class="flaticon-menu" data-bs-target="#offcanvasWithBackdrop" aria-controls="offcanvasWithBackdrop"
+                    data-bs-toggle="offcanvas" role="button"></i>
+            </a>
+            <div class="clearfix"></div>
+            <div class="collapse navbar-collapse justify-content-end">
+                <ul class="nav col-12 col-md-auto justify-content-end main-menu">
+                    <li>
+                        <a href="{% url 'landing:index' %}"
+                            class="nav-link {% if request.resolver_match.view_name == 'landing:index' %}active{% endif %}">
+                            {% trans "Beranda" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'landing:portofolio' %}"
+                            class="nav-link {% if request.resolver_match.view_name == 'landing:portofolio' %}active{% endif %}">
+                            {% trans "Produk" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'landing:katalog' %}"
+                            class="nav-link {% if request.resolver_match.view_name == 'landing:katalog' %}active{% endif %}">
+                            {% trans "E-Katalog" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'landing:giat_perusahaan' %}"
+                            class="nav-link {% if request.resolver_match.view_name == 'landing:giat_perusahaan' %}active{% endif %}">
+                            {% trans "Giat Perusahaan" %}
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{% url 'landing:about' %}"
+                            class="nav-link {% if request.resolver_match.view_name == 'landing:about' %}active{% endif %}">
+                            {% trans "Tentang Kami" %}
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false"><span class="pe-1">{{ request.LANGUAGE_CODE|upper }}</span> | <i
+                                class="fas fa-earth-americas ps-1"></i></a>
+                        <div class="dropdown-menu border-0 rounded-custom shadow py-0 bg-white homepage-list-wrapper">
+                            <a class="dropdown-item rounded-custom lang-option {% if request.LANGUAGE_CODE == 'id' %}text-primary{% endif %}" data-lang="id"" href="javascript:;">Indonesia</a>
+                            <a class="dropdown-item rounded-custom lang-option {% if request.LANGUAGE_CODE == 'en' %}text-primary{% endif %}" data-lang="en"" href="javascript:;">English</a>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasWithBackdrop">
+        <div class="offcanvas-header d-flex align-items-center justify-content-end mt-4">
+            <a href="/" class="d-flex align-items-center mb-md-0 text-decoration-none text-start w-100">
+                <img src="{% static 'assets/images/LOGO-TEXT.png' %}" alt="logo"
+                    class="offcanvas-logo-img img-fluid ps-2" />
+            </a>
+            <button type="button" class="close-btn text-danger" data-bs-dismiss="offcanvas" aria-label="Close">
+                <i class="flaticon-cancel"></i>
+            </button>
+        </div>
+        <div class="offcanvas-body z-10">
+            <ul class="nav col-12 col-md-auto justify-content-end main-menu">
+                <li>
+                    <a href="{% url 'landing:index' %}"
+                        class="nav-link {% if request.resolver_match.view_name == 'landing:index' %}active{% endif %}">
+                        {% trans "Beranda" %}
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'landing:portofolio' %}"
+                        class="nav-link {% if request.resolver_match.view_name == 'landing:portofolio' %}active{% endif %}">
+                        {% trans "Produk" %}
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'landing:katalog' %}"
+                        class="nav-link {% if request.resolver_match.view_name == 'landing:katalog' %}active{% endif %}">
+                        {% trans "E-Katalog" %}
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'landing:giat_perusahaan' %}"
+                        class="nav-link {% if request.resolver_match.view_name == 'landing:giat_perusahaan' %}active{% endif %}">
+                        {% trans "Giat Perusahaan" %}
+                    </a>
+                </li>
+                <li>
+                    <a href="{% url 'landing:about' %}"
+                        class="nav-link {% if request.resolver_match.view_name == 'landing:about' %}active{% endif %}">
+                        {% trans "Tentang Kami" %}
+                    </a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false"><span class="pe-1">{{ request.LANGUAGE_CODE|upper }}</span> | <i
+                            class="fas fa-earth-americas ps-1"></i></a>
+                    <div class="dropdown-menu border-0 rounded-custom shadow py-0 bg-white homepage-list-wrapper">
+                        <a class="dropdown-item rounded-custom lang-option {% if request.LANGUAGE_CODE == 'id' %}text-primary{% endif %}" data-lang="id"" href="javascript:;">Indonesia</a>
+                        <a class="dropdown-item rounded-custom lang-option {% if request.LANGUAGE_CODE == 'en' %}text-primary{% endif %}" data-lang="en"" href="javascript:;">English</a>
+                    </div>
+                </li>
+            </ul>
+            <div class="action-btns mt-4 ps-3 w-75">
+                <a href="{% url 'landing:about' %}" class="btn btn-outline-primary w-75 me-2">
+                    <i class="fas fa-sign-in-alt me-2"></i>
+                    Masuk</a>
+            </div>
+        </div>
+    </div>
+
+</header>

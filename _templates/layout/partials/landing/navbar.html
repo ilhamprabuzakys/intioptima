@@ -1,0 +1,45 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'landing:index' %}">
+            <img src="{% static 'images/LOGO.png' %}" alt="Logo" class="logo-img me-2" />
+            <span class="logo-text">INTI OPTIMA TEKNOLOGI</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+            aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == '/' %} active {% endif %}"
+                        href="{% url 'landing:index' %}">Beranda</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'portofolio' %} active {% endif %}"
+                        href="{% url 'landing:portofolio' %}">Portfolio</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'portal' %} active {% endif %}"
+                        href="{% url 'landing:portal' %}">Portal</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'katalog' %} active {% endif %}"
+                        href="{% url 'landing:katalog' %}">E-Katalog</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'about' %} active {% endif %}"
+                        href="{% url 'landing:about' %}">Tentang Kami</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if 'service' in request.path %} active {% endif %}"
+                        href="{% url 'landing:public_service' %}">Layanan Publik</a>
+                </li>
+                <li class="nav-item d-none">
+                    <a class="nav-link masukan {% if request.resolver_match.url_name == 'index' %} active {% endif %}"
+                        href="{% url 'landing:index'%}">Masuk</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

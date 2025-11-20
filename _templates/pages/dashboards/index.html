@@ -1,0 +1,115 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block title %}{% translate "Dashboard" %}{% endblock %}
+
+{% block title_page %}
+Dashboard
+{% endblock title_page %}
+
+{% block content %}
+<div class="row mt-15">
+    <div class="col-xl-12 mb-3">
+        {% if messages %}
+            <div id="list-messages">
+                {% for message in messages %}
+            <div class="alert alert-dismissible bg-light-danger d-flex flex-column flex-sm-row p-5 mb-10">
+                <i class="ki-duotone ki-notification-bing fs-2hx text-danger me-4 mb-5 mb-sm-0"><span
+                        class="path1"></span><span class="path2"></span><span class="path3"></span></i>
+
+                <div class="d-flex flex-column text-danger pe-0 pe-sm-10">
+                    <h4 class="fw-bold">Peringatan</h4>
+
+                    <span class="fw-medium">{{ message.tags}} {{ message }}</span>
+                </div>
+
+                <button type="button"
+                    class="position-absolute position-sm-relative m-2 m-sm-0 top-0 end-0 btn btn-icon ms-sm-auto"
+                    data-bs-dismiss="alert">
+                    <i class="ki-duotone ki-cross fs-1 text-danger"><span class="path1"></span><span
+                            class="path2"></span></i>
+                </button>
+            </div>
+            {% endfor %}
+            </div>
+        {% endif %}
+
+
+        <div class="mb-3">
+            <h1>
+                Selamat datang, {{ user.first_name }}
+            </h1>
+        </div>
+
+        <div class="card my-5 mb-xl-5">
+            <div class="card-body p-5">
+                <div class="d-flex flex-column h-100">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h3 class="card-title fw-bolder mb-3">Dashboard</h3>
+                    </div>
+                    <p class="text-gray-600 fw-semibold fs-6">Selamat datang di halaman dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% if user.profile.role.name != 'Penata' %}
+    <div class="col-xl-12 mt-10 mb-3">
+        <div class="mb-3">
+            <h2>
+                Quick Menu Access
+            </h2>
+        </div>
+    </div>
+    <div class="col-xl-3">
+        <a href="/m/e-katalog" class="card mb-5 mb-xl-8">
+            <div class="card-body p-5">
+                <div class="d-flex flex-column h-100">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h3 class="card-title fw-bolder mb-3">E-Katalog</h3>
+                    </div>
+                    <p class="text-gray-600 fw-semibold fs-6">Digunakan untuk mengelola data katalog.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-xl-3">
+        <a href="/m/portal-berita" class="card mb-5 mb-xl-8">
+            <div class="card-body p-5">
+                <div class="d-flex flex-column h-100">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h3 class="card-title fw-bolder mb-3">Portal Berita</h3>
+                    </div>
+                    <p class="text-gray-600 fw-semibold fs-6">Portal untuk mengelola data berita.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-xl-3">
+        <a href="/m/pengajuan" class="card mb-5 mb-xl-8">
+            <div class="card-body p-5">
+                <div class="d-flex flex-column h-100">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h3 class="card-title fw-bolder mb-3">Pengajuan Cuti/Lembur</h3>
+                    </div>
+                    <p class="text-gray-600 fw-semibold fs-6">digunakan untuk mengajukan cuti/lembur.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-xl-3">
+        <a href="/m/pengumuman" class="card mb-5 mb-xl-8">
+            <div class="card-body p-5">
+                <div class="d-flex flex-column h-100">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <h3 class="card-title fw-bolder mb-3">Pengumuman</h3>
+                    </div>
+                    <p class="text-gray-600 fw-semibold fs-6">digunakan untuk mengelola data pengumuman.</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock content %}

@@ -1,0 +1,173 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block title %}{% translate title %}{% endblock %}
+
+{% block title_page %} {{ title }} {% endblock title_page %}
+
+{% block header %}
+<div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+    <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
+
+        <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
+            <h1 class="page-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">{{ title }}
+            </h1>
+            <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+                <li class="breadcrumb-item text-muted">
+                    <a href="/" class="text-muted text-hover-primary">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <span class="bullet bg-gray-400 w-5px h-2px"></span>
+                </li>
+                <li class="breadcrumb-item text-muted">{{ title }}</li>
+            </ul>
+        </div>
+        <div class="d-flex align-items-center gap-2 gap-lg-3">
+        </div>
+    </div>
+</div>
+{% endblock header %}
+
+{% block content %}
+
+<div class="card card-bordered shadow-sm mt-3">
+    <form action="" @submit.prevent="handleSubmit">
+        <div class="card-body">
+            <div class="row g-3 align-items-center justify-content-between">
+                <div class="col">
+                    <label class="form-label" for="date-start">Berlaku dari</label>
+                    <input type="date" class="form-control" id="date-start" v-model="form.datestart"
+                        :min="new Date().toISOString().split('T')[0]">
+                </div>
+                <div class="col">
+                    <label class="form-label" for="date-end">Sampai</label>
+                    <input type="date" class="form-control" id="date-end" v-model="form.dateend"
+                        :disabled="!form.datestart" :min="form.datestart || new Date().toISOString().split('T')[0]">
+                </div>
+                <div class="col-2">
+                    <label class="form-label" for="date-end">Total Hari</label>
+                    <input type="text" class="form-control" id="total-days" v-model="form.totalDays" disabled readonly>
+                </div>
+            </div>
+
+            <div class="text-gray-600 text-center my-8">Kosongkan inputan diatas jika ingin pengumuman <b>selalu tampil</b> di bagian Karyawan</div>
+
+            <hr class="text-gray-500" style="margin: 0 -2.2rem">
+
+            <div class="mt-8">
+                <label class="form-label required" for="judul">Judul</label>
+                <input type="text" class="form-control" id="judul" v-model="form.judul" placeholder="Judul pengumuman" required>
+            </div>
+
+            <div class="mt-8">
+                <label class="form-label required" for="konten">Isi Pengumuman</label>
+                <textarea class="form-control" id="konten" rows="3" v-model="form.konten" placeholder="Masukkan isi pengumuman"></textarea>
+            </div>
+        </div>
+
+        <div class="card-footer d-flex justify-content-end gap-3">
+            <button type="button" class="btn btn-secondary" @click="resetForm">
+                <i class="fas fa-xmark me-2"></i>
+                Batal
+            </button>
+            <button type="submit" class="btn btn-primary">
+                <i class="fas fa-arrow-right me-2"></i>
+                Tambah Pengumuman
+            </button>
+        </div>
+    </form>
+</div>
+
+{% endblock content %}
+
+{% block customJs %}
+<script>
+    const app = createApp({
+        setup() {
+            const form = reactive({
+                judul: '',
+                konten: '',
+                datestart: '',
+                dateend: '',
+                totalDays: '0 hari',
+            });
+
+            const calculateDays = () => {
+                if (form.datestart && form.dateend) {
+                    const start = new Date(form.datestart);
+                    const end = new Date(form.dateend);
+                    const diffTime = end - start;
+
+                    if (diffTime >= 0) {
+                        form.totalDays = `${diffTime / (1000 * 60 * 60 * 24) + 1} hari`;
+                    } else {
+                        form.totalDays = "- hari";
+                        alert("Tanggal akhir harus lebih besar atau sama dengan tanggal mulai.");
+                    }
+                } else {
+                    form.totalDays = "0 hari";
+                }
+            };
+
+            watch(
+                () => [form.datestart, form.dateend],
+                () => calculateDays(),
+                { immediate: true }
+            );
+
+            const resetForm = () => {
+                form.judul = '';
+                form.konten = '';
+                form.datestart = '';
+                form.dateend = '';
+                form.totalDays = '0 hari';
+            }
+
+            const handleSubmit = async () => {
+                const payload = {
+                    date_start: form.datestart,
+                    date_end: form.dateend,
+                    judul: form.judul,
+                    konten: form.konten
+                }
+
+                console.log('Payload:', payload);
+
+                const onError = (data) => {
+                    console.error(data);
+                    showSwal('error', 'Terjadi Kesalahan', `Data pengumuman <b>gagal</b> disimpan!`);
+                }
+
+                try {
+                    const response = await fetch('/api/v1/pengumuman/', {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': CSRF_TOKEN,
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(payload),
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        showSwal('success', 'Berhasil', `Data pengumuman telah <b>berhasil</b> disimpan!`);
+                        resetForm()
+                    } else {
+                        const error = await response.json();
+                        onError(error)
+                    }
+                } catch (error) {
+                    onError(error)
+                }
+            }
+
+            return {
+                form,
+                resetForm,
+                handleSubmit
+            };
+        },
+    }).mount('#kt_app_content_container');
+</script>
+{% endblock %}

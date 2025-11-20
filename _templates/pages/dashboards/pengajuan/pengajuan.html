@@ -1,0 +1,869 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block header %}
+<div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+    <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
+
+        <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
+            <h1 class="page-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">{{ title }}
+            </h1>
+            <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+                <li class="breadcrumb-item text-muted">
+                    <a href="/" class="text-muted text-hover-primary">Home</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <span class="bullet bg-gray-400 w-5px h-2px"></span>
+                </li>
+                <li class="breadcrumb-item text-muted">{{ title }}</li>
+            </ul>
+        </div>
+        <div class="d-flex align-items-center gap-2 gap-lg-3">
+        </div>
+    </div>
+</div>
+{% endblock header %}
+
+{% block content %}
+
+<!-- Add data -->
+<section>
+    <a href="javascript:;" class="card shadow-sm card-bordered">
+        <div class="card-body d-flex align-items justify-content-between">
+            <div class="mb-3">
+                <label class="d-flex align-items-center fs-5 fw-semibold">
+                    <span class="required">Jenis Pengajuan</span>
+                </label>
+
+                <div class="fs-7 fw-semibold text-muted">Pilih jenis pengajuan anda, dan silahkan lengkapi formulir
+                    dibawah.
+                </div>
+            </div>
+
+            <div class="btn-group w-100 w-lg-50 ps-5">
+                {% if user.karyawan.role != 'karyawan' %}
+                <label class="btn btn-outline btn-color-muted btn-active-primary align-content-center"
+                    :class="{ 'active': jenis === 'lembur' }">
+                    <input class="btn-check" type="radio" name="method" value="2" :checked="jenis === 'lembur'"
+                        @click="setJenisPengajuan('lembur')" />
+                    Lembur
+                </label>
+                {% endif %}
+
+                <label class="btn btn-outline btn-color-muted btn-active-primary align-content-center"
+                    :class="{ 'active': jenis === 'cuti' }">
+                    <input class="btn-check" type="radio" name="method" value="1" :checked="jenis === 'cuti'"
+                        @click="setJenisPengajuan('cuti')" />
+                    Cuti
+                </label>
+
+                <label class="btn btn-outline btn-color-muted btn-active-primary align-content-center"
+                    :class="{ 'active': jenis === 'sakit' }">
+                    <input class="btn-check" type="radio" name="method" value="3" :checked="jenis === 'sakit'"
+                        @click="setJenisPengajuan('sakit')" />
+                    Sakit
+                </label>
+            </div>
+        </div>
+        <div class="card-footer" v-if="jenis" v-cloak>
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="d-flex align-items-center">
+                    <img src="/assets/media/icons/custom/file-word.png" alt="Icon" class="me-5"
+                        style="width: 3.5rem; height: 3.5rem;" />
+                    <div v-if="jenis !== 'lembur'">
+                        <span class="fs-3 fw-semibold ms-2 d-block">FORMULIR.docx</span>
+                        <span class="fs-5 text-gray-500 ms-2">Terakhir diperbarui: Senin, 13 Januari 2025</span>
+                    </div>
+                    <div v-else>
+                        <span class="fs-3 fw-semibold ms-2 d-block">FORM_LEMBUR.docx</span>
+                        <span class="fs-5 text-gray-500 ms-2">Terakhir diperbarui: Selasa, 14 Januari 2025</span>
+                    </div>
+                </div>
+                <div>
+                    <button type="button" class="btn btn-primary" @click="unduhDokumen">
+                        <i class="fas fa-save me-2"></i>
+                        Unduh Dokumen
+                    </button>
+                </div>
+            </div>
+        </div>
+    </a>
+
+    <!-- Alert -->
+    <div class="alert alert-danger d-flex align-items-center p-5 mt-3"
+        v-if="jenis && jenis != 'lembur' && sisaCuti == 0" v-cloak>
+        <i class="ki-duotone ki-information fs-2hx text-danger me-4"><span class="path1"></span><span
+                class="path2"></span></i>
+
+        <div class="d-flex flex-column">
+            <h4 class="mb-1 text-danger">Mohon maaf</h4>
+
+            <span>Anda tidak dapat mengambil cuti lagi dikarenakan jatah cuti anda sudah habis: <b
+                    v-text="sisaCuti"></b></span>
+        </div>
+    </div>
+
+    <div class="alert alert-success d-flex align-items-center p-5 mt-3"
+        v-if="jenis && jenis != 'lembur' && sisaCuti != 0" v-cloak>
+        <i class="ki-duotone ki-double-check fs-2hx text-success me-4"><span class="path1"></span><span
+                class="path2"></span></i>
+
+        <div class="d-flex flex-column">
+            <h4 class="mb-1 text-success">Silahkan</h4>
+
+            <span>Anda dapat mengambil cuti lagi dikarenakan sisa jatah cuti anda masih ada: <b
+                    v-text="sisaCuti"></b></span>
+        </div>
+    </div>
+    <!--/ Alert -->
+
+    <div class="card card-bordered shadow-sm mt-3" v-if="jenis != ''" v-cloak>
+        <form action="" @submit.prevent="handleSubmit" enctype="multipart/form-data">
+            <div class="card-body">
+                <div class="row g-3 align-items-center justify-content-between">
+                    <div class="col">
+                        <label class="form-label required" for="date-start">Mulai</label>
+                        <input type="date" class="form-control" id="date-start" v-model="form.datestart"
+                            @change="form.dateEnd = ''" :min="new Date().toISOString().split('T')[0]" required>
+                    </div>
+                    <div class="col">
+                        <label class="form-label required" for="date-end">Sampai</label>
+                        <input type="date" class="form-control" id="date-end" v-model="form.dateend"
+                            :disabled="!form.datestart" :min="form.datestart || new Date().toISOString().split('T')[0]"
+                            :max="maxDateEnd" required>
+                    </div>
+                    <div class="col-2">
+                        <label class="form-label" for="date-end">Total Hari</label>
+                        <input type="text" class="form-control" id="total-days" v-model="form.totalDays" disabled
+                            readonly>
+                    </div>
+                </div>
+
+                <template v-if="jenis != 'lembur'" v-cloak>
+                    <div class="mt-8">
+                        <label class="form-label" for="date-masuk">Masuk Kerja Kembali</label>
+                        <input type="date" class="form-control" id="date-masuk" v-model="form.dateback" disabled
+                            readonly>
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label required" for="keterangan">Alasan/Keterangan</label>
+                        <textarea class="form-control" id="keterangan" rows="3" v-model="form.keterangan"
+                            placeholder="Masukkan alasan/keterangan anda mengambil cuti"></textarea>
+                    </div>
+                </template>
+
+                <template v-else>
+                    <div class="mt-8">
+                        <label class="form-label required" for="proyek">Proyek</label>
+                        <input type="text" class="form-control" id="proyek" v-mode="form.proyek"
+                            placeholder="Nama proyek pekerjaan" required>
+                    </div>
+
+                    <div class="mt-8" v-if="daftarKaryawan.length > 0">
+                        <label class="form-label required" for="daftar_karyawan">Daftar Karyawan Lembur</label>
+                        <select class="form-control" id="select2-daftar-karyawan" multiple="multiple">
+                            <option value="">-- Pilih Karyawan --</option>
+                            <template v-for="item in daftarKaryawan">
+                                <option :value="item.id" :data-image-url="item.foto">
+                                    <span v-text="item.created_by.first_name + ' ' + item.created_by.last_name"></span>
+                                </option>
+                            </template>
+                        </select>
+                    </div>
+                </template>
+
+
+                <div class="mt-8">
+                    <label class="form-label required" for="date-end">File Pengajuan <b v-text="jenis"
+                            class="text-capitalize"></b></label>
+                    <span class="text-gray-500 fs-6 d-block mb-4">
+                        Pastikan anda sudah mengisi formulir pengajuan yang sesuai dengan file template yang disertakan
+                        diatas, kemudian upload file pengajuan anda disini.
+                    </span>
+                    <input type="file" name="file" id="file" class="form-control" accept=".docx"
+                        @change="(e) => { form.file = e.target.files[0] }" required />
+                </div>
+            </div>
+            <div class="card-footer d-flex justify-content-end gap-3">
+                <button type="reset" class="btn btn-secondary" id="button-reset" @click="resetForm()">
+                    <i class="fas fa-xmark me-2"></i>
+                    Batal
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-arrow-right me-2"></i>
+                    Ajukan Pengajuan
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- List data -->
+<section class="mt-3">
+    <div class="card shadow-sm card-bordered">
+        <div class="card-header card-header-stretch">
+            <h5 class="card-title fw-bold">Daftar Data Pengajuan</h5>
+            <div class="card-toolbar">
+                <ul class="nav nav-tabs nav-line-tabs nav-stretch fs-6 border-0">
+                    <li class="nav-item" @click="filterJenis = 'cuti'">
+                        <a class="nav-link active" data-bs-toggle="tab" href="#tab_cuti">Cuti</a>
+                    </li>
+                    <li class="nav-item" @click="filterJenis = 'sakit'">
+                        <a class="nav-link" data-bs-toggle="tab" href="#tab_sakit">Sakit</a>
+                    </li>
+                    <li class="nav-item" @click="filterJenis = 'lembur'">
+                        <a class="nav-link" data-bs-toggle="tab" href="#tab_lembur">Lembur</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="card-body">
+            <div class="tab-content" id="tab-contents-list">
+                <div class="tab-pane fade show active" id="tab_cuti" role="tabpanel">
+                    <table class="table align-middle dataTable table-bordered" id="tableCuti">
+                        <thead>
+                            <tr class="bg-light text-dark">
+                                <th class="text-center">No</th>
+                                <th>Tanggal Pengajuan</th>
+                                <th>Tanggal Mulai</th>
+                                <th>Tanggal Selesai</th>
+                                <th>Total</th>
+                                <th>Karyawan</th>
+                                <th>Status</th>
+                                <th class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="tab-pane fade" id="tab_sakit" role="tabpanel">
+                    <table class="table align-middle dataTable table-bordered" id="tableSakit">
+                        <thead>
+                            <tr class="bg-light text-dark">
+                                <th class="text-center">No</th>
+                                <th>Tanggal Pengajuan</th>
+                                <th>Tanggal Mulai</th>
+                                <th>Tanggal Selesai</th>
+                                <th>Total</th>
+                                <th>Karyawan</th>
+                                <th>Status</th>
+                                <th class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+
+                <div class="tab-pane fade" id="tab_lembur" role="tabpanel">
+                    <table class="table align-middle dataTable table-bordered" id="tableLembur">
+                        <thead>
+                            <tr class="bg-light text-dark">
+                                <th class="text-center">No</th>
+                                <th>Tanggal Pengajuan</th>
+                                <th>Tanggal Mulai</th>
+                                <th>Tanggal Selesai</th>
+                                <th>Total</th>
+                                <th>Karyawan</th>
+                                <th>Status</th>
+                                <th class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal edit pengajuan -->
+<div class="modal fade" id="modal-edit-pengajuan" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Pengajuan Cuti</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-edit-pengajuan" onsubmit="updatePengajuanCuti(event)">
+                    <input type="hidden" name="id" id="edit-id" />
+                    <div class="mb-3">
+                        <label class="form-label required">Status Pengajuan</label>
+                        <select class="form-select" name="status" id="status-pengajuan" required>
+                            <option value="">-- Pilih Status --</option>
+                            <option value="pending">Pending</option>
+                            <option value="approved">Setuju</option>
+                            <option value="rejected">Tolak</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-xmark me-2"></i>
+                    Tutup
+                </button>
+                <button type="submit" class="btn btn-primary" form="form-edit-pengajuan">
+                    <i class="fas fa-save me-2"></i>
+                    Simpan
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal detail pengajuan -->
+<div class="modal fade" id="modal-detail" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Detail Pengajuan
+                    <span v-text="filterJenis" class="fw-bold text-capitalize"></span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-3">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-vertical table-secondary mb-0">
+                        <tbody>
+                            <tr>
+                                <th>Tanggal Pengajuan</th>
+                                <td id="tanggal-pengajuan"></td>
+                            </tr>
+                            <tr>
+                                <th>Tanggal Mulai</th>
+                                <td id="tanggal-mulai"></td>
+                            </tr>
+                            <tr>
+                                <th>Tanggal Selesai</th>
+                                <td id="tanggal-selesai"></td>
+                            </tr>
+                            <tr id="data-proyek">
+                                <th>Proyek</th>
+                                <td id="proyek"></td>
+                            </tr>
+                            <tr>
+                                <th>Total</th>
+                                <td id="total"></td>
+                            </tr>
+                            <tr>
+                                <th>Keterangan</th>
+                                <td id="keterangan"></td>
+                            </tr>
+                            <tr>
+                                <th>User</th>
+                                <td id="user"></td>
+                            </tr>
+                            <tr>
+                                <th>File</th>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <div id="preview-file" 
+                                        onclick="previewFile()"
+                                        data-href=""
+                                        class="btn btn-sm btn-primary">
+                                            <i class="fas fa-eye fs-2">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                            Preview
+                                        </div>
+                                        <a href="javascript:;" id="download-file" class="btn btn-sm btn-success">
+                                            <i class="fas fa-arrow-down fs-2">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                            Unduh
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add this before the closing body tag -->
+<div class="modal fade" id="modal-preview" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header py-4">
+                <h5 class="modal-title">Preview Dokumen</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body px-0 pt-2 pb-0">
+                <iframe src="" style="width: 100%; height: 80vh; border: none;"></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+{% block customJs %}
+<script data-description="datatable">
+    const userRole = '{{ user.profile.role.name }}';
+
+    const updatePengajuanCuti = async (e) => {
+        e.preventDefault();
+
+        showSwalLoading();
+
+        const status = $('#modal-edit-pengajuan #status-pengajuan').val();
+        const id = $('#modal-edit-pengajuan #edit-id').val();
+
+        const payload = new FormData();
+        payload.append('status', status);
+
+        try {
+            const response = await fetch(`/api/v1/cuti/${id}/`, {
+                method: 'PATCH',
+                headers: {
+                    'X-CSRFToken': CSRF_TOKEN,
+                },
+                body: payload,
+            });
+
+            if (!response.ok) {
+                onError(response);
+                return;
+            }
+
+            $('#modal-edit-pengajuan').modal('hide');
+            showSwal('success', 'Berhasil', 'Status pengajuan berhasil diubah!');
+
+            DT.refresh();
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    const editPengajuanCuti = (id, status) => {
+        $('#modal-edit-pengajuan #edit-id').val(id);
+        $('#modal-edit-pengajuan #status-pengajuan').val(status);
+        $('#modal-edit-pengajuan').modal('show');
+    };
+
+    const detaiPengajuanCuti = (id, created_at, dateStart, dateEnd, proyek = null, totalHari, keterangan, userName, file) => {
+        $('#modal-detail #tanggal-pengajuan').html(moment(created_at).format('YYYY-MM-DD'));
+
+        $('#modal-detail #tanggal-mulai').html(dateStart);
+        $('#modal-detail #tanggal-selesai').html(dateEnd);
+        if (proyek) {
+            $('#modal-detail #data-proyek').show();
+            $('#modal-detail #proyek').html(proyek);
+        } else {
+            $('#modal-detail #data-proyek').hide();
+        }
+        $('#modal-detail #total').html(totalHari + ' hari');
+        $('#modal-detail #keterangan').html(keterangan);
+        $('#modal-detail #user').html(userName);
+        $('#modal-detail #preview-file').attr('data-href', file)
+        $('#modal-detail #download-file').attr('href', file);
+        $('#modal-detail').modal('show');
+    };
+
+    const previewFile = async () => {
+        const fileUrl = $('#preview-file').data('href');
+        
+        showSwalLoading()
+        
+        try {
+            const response = await fetch('/api/v1/convert/word2pdf/', {
+                method: 'POST',
+                headers: {
+                    'X-CSRFToken': CSRF_TOKEN,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    file_url: fileUrl
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+            $('#modal-preview iframe').attr('src', url);
+            $('#modal-preview').modal('show');
+            Swal.close()
+            
+        } catch (error) {
+            console.error('Error:', error);
+            $('.modal').hide();
+            Swal.fire({
+                text: "Terjadi kesalahan saat mengkonversi dokumen",
+                icon: "error",
+                buttonsStyling: false,
+                confirmButtonText: "Ok",
+                customClass: {
+                    confirmButton: "btn btn-primary"
+                }
+            });
+        }
+    }
+
+    const hapusPengajuan = async (id, jenis) => {
+        let apiUrl = '/api/v1/cuti/';
+        if (jenis === 'lembur') apiUrl = '/api/v1/lembur/';
+
+        const confirmation = await showSwalConfirm('Apakah anda yakin', `Data pengajuan <b>${jenis}</b> akan dihapus!`);
+
+        if (!confirmation.isConfirmed) return;
+
+        showSwalLoading();
+
+        try {
+            const response = await fetch(`${apiUrl}${id}/`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRFToken': CSRF_TOKEN,
+                },
+            });
+
+            if (!response.ok) {
+                onError(response);
+                return;
+            }
+
+            showSwal('success', 'Berhasil', 'Data pengajuan <b>berhasil</b> dihapus!');
+
+            DT.refresh(jenis);
+        } catch (error) {
+            onError(error);
+        }
+
+    };
+
+    const DT = function () {
+        let tableCuti, tableSakit, tableLembur, dtCuti, dtSakit, dtLembur = null;
+
+        const formatDate = (date) => moment(date).format('DD-MM-YYYY');
+
+        const initTableCuti = function (jenis = 'cuti') {
+            let tableId = '#tableCuti';
+            let apiUrl = '/api/v1/cuti/?format=datatables';
+
+            if (jenis === 'sakit') tableId = '#tableSakit';
+
+            apiUrl += `&jenis=${jenis}`;
+
+            const tempTable = $(tableId).DataTable({
+                searchDelay: 500,
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    url: apiUrl,
+                },
+                columns: [
+                    { data: null, className: 'text-center', render: (data, type, row, meta) => meta.row + 1 },
+                    { data: 'created', className: 'text-center', render: (data, type, row, meta) => formatDate(data) },
+                    { data: 'date_start', className: 'text-center', render: (data, type, row, meta) => formatDate(data) },
+                    { data: 'date_end', className: 'text-center', render: (data, type, row, meta) => formatDate(data) },
+                    { data: 'total_hari', className: 'text-center', render: (data, type, row, meta) => data + ' Hari' },
+                    { data: 'created_by.name', className: 'text-capitalize' },
+                    {
+                        data: 'status', className: 'text-center text-capitalize', render: function (data, type, row, meta) {
+                            const getColor = (status) => {
+                                const colors = {
+                                    'pending': 'primary',
+                                    'approved': 'success',
+                                    'rejected': 'danger',
+                                };
+
+                                return colors[status] || 'secondary';
+                            };
+
+                            return `<span class="badge badge-${getColor(data)}">${data}</span>`;
+                        }
+                    },
+                    {
+                        data: 'id', className: 'text-center', render: function (data, type, row, meta) {
+                            const obj = row;
+
+                            const buttonDetail = `<a href="javascript:;" class="d-block mb-1 badge text-white bg-primary" onclick="detaiPengajuanCuti(${obj.id}, '${obj.created_at}', '${obj.date_start}', '${obj.date_end}', null, ${obj.total_hari}, '${obj.keterangan}', '${obj.created_by.name}', '${obj.file}')">
+                                    <i class="fas text-white fa-eye me-2"></i>
+                                    Detail
+                            </a>`;
+
+                            const buttonEdit = userRole === 'admin' ? `<a href="javascript:;" class="d-block mb-1 badge text-white bg-success" onclick="editPengajuanCuti(${row.id}, '${row.status}')">
+                                    <i class="fas text-white fa-edit me-2"></i>
+                                    Edit
+                                </a>` : '';
+
+                            const buttonHapus = `<a href="javascript:;" class="d-block mb-1 badge text-white bg-danger" onclick="hapusPengajuan(${row.id}, '${row.jenis}')">
+                                    <i class="fas text-white fa-trash-alt me-2"></i>
+                                    Hapus
+                                </a>`;
+
+                            return `
+                                <div class="">
+                                    ${buttonDetail}
+                                    ${buttonEdit}
+                                    ${buttonHapus}
+                                </div>
+                        `;
+                        }
+                    },
+                ]
+            });
+
+            if (jenis === 'cuti') {
+                dtCuti = tempTable;
+                tableCuti = tempTable.$;
+                dtCuti.on('draw', () => KTMenu.createInstances());
+            } else {
+                dtSakit = tempTable;
+                tableSakit = tempTable.$;
+                dtSakit.on('draw', () => KTMenu.createInstances());
+            }
+        };
+
+        const initDatatable = function (tipe) {
+            if (tipe === 'lembur') {
+                initTableLembur();
+            } else {
+                initTableCuti(tipe);
+            }
+        };
+
+        return {
+            init: (tipe) => initDatatable(tipe),
+            refresh: (tipe='') => {
+                if (tipe === 'cuti') {
+                    dtCuti.ajax.reload();
+                } else if (tipe === 'sakit') {
+                    dtSakit.ajax.reload();
+                } else if (tipe === 'lembur') {
+                    dtLembur.ajax.reload();
+                } else if (tipe === '') {
+                    dtCuti.ajax.reload();
+                    dtSakit.ajax.reload();
+                    dtLembur.ajax.reload();
+                }
+            }
+        };
+    }();
+
+    KTUtil.onDOMContentLoaded(() => {
+        DT.init('cuti');
+        DT.init('sakit');
+    });
+    //KTUtil.onDOMContentLoaded(() => DT.init('lembur'));
+</script>
+
+<script>
+    function initializeSelectKaryawan() {
+        const optionFormat = function (item) {
+            if (item) {
+                if (!item.id) return item.text;
+
+                const span = document.createElement('span');
+                const imgUrl = item.element.getAttribute('data-image-url');
+                let template = '';
+
+                template += `<img src="${imgUrl}" class="rounded-circle h-20px w-20px me-2" alt="image"/>`;
+                template += `<span class="ps-2">${item.text}</span>`;
+
+                span.innerHTML = template;
+
+                return $(span);
+            }
+        };
+
+        $('#select2-daftar-karyawan').select2({
+            placeholder: 'Pilih Karyawan',
+            templateResult: optionFormat,
+            templateSelection: optionFormat,
+            width: '100%'
+        });
+    }
+
+    function App() {
+        const self = this;
+        // Base API path
+        self.apiBase = '/api/v1';
+
+        // State
+        self.sisaCuti = ref(parseInt('{{ user.profile.total_cuti }}'));
+        self.jenis = ref('');
+        self.filterJenis = ref('cuti');
+        self.daftarKaryawan = ref([]);
+        self.userRole = ref(userRole);
+
+        self.form = reactive({
+            datestart: '',
+            dateend: '',
+            dateback: '',
+            totalDays: '0 hari',
+            totalDaysValue: 0,
+            keterangan: '',
+            proyek: '',
+            file: null
+        });
+
+        // Fetch employee list
+        self.getDaftarKaryawan = async function () {
+            try {
+                const res = await fetch(`${self.apiBase}/profile/`, {
+                    method: 'GET', headers: { 'X-CSRFToken': CSRF_TOKEN }
+                });
+                if (res.ok) {
+                    self.daftarKaryawan.value = await res.json();
+                } else console.error(res);
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        // Download form
+        self.unduhDokumen = function () {
+            const path = self.jenis.value === 'cuti'
+                ? '/assets/media/docs/FORM_CUTI.docx'
+                : '/assets/media/docs/FORM_LEMBUR.docx';
+            window.open(path);
+        };
+
+        // Toggle request type
+        self.setJenisPengajuan = function (val) {
+            self.jenis.value = (self.jenis.value === val ? '' : val);
+            if (val === 'lembur') {
+                setTimeout(initializeSelectKaryawan, 500);
+            }
+        };
+
+        // Calculate business days / overtime days
+        self.calculateDays = function () {
+            if (!self.form.datestart || !self.form.dateend) {
+                self.form.totalDaysValue = 0;
+                self.form.totalDays = '0 hari';
+                self.form.dateback = '';
+                return;
+            }
+
+            const start = new Date(self.form.datestart);
+            const end = new Date(self.form.dateend);
+
+            if (end < start) {
+                alert('Tanggal akhir harus lebih besar atau sama dengan tanggal mulai.');
+                self.form.totalDaysValue = 0;
+                self.form.totalDays = '- hari';
+                self.form.dateback = '';
+                return;
+            }
+
+            // Hitung total hari (lembur vs cuti biasa)
+            let total = 0;
+            if (self.jenis.value === 'lembur') {
+                total = (end - start) / (1000 * 60 * 60 * 24) + 1;
+            } else {
+                let cur = new Date(start);
+                while (cur <= end) {
+                    if (cur.getDay() !== 0 && cur.getDay() !== 6) total++;
+                    cur.setDate(cur.getDate() + 1);
+                }
+            }
+            self.form.totalDaysValue = total;
+            self.form.totalDays = `${total} hari`;
+
+            // ------- Perbaikan di sini -------
+            // Ambil tanggal setelah 'end' dulu, baru skip weekend
+            const backDate = new Date(end);
+            backDate.setDate(backDate.getDate() + 1);
+            if (self.jenis.value !== 'lembur') {
+                while (backDate.getDay() === 0 || backDate.getDay() === 6) {
+                    backDate.setDate(backDate.getDate() + 1);
+                }
+            }
+            self.form.dateback = backDate.toISOString().split('T')[0];
+        };
+
+        // Computed max end date (+11 days)
+        self.maxDateEnd = computed(() => {
+            if (!self.form.datestart) return null;
+            const m = new Date(self.form.datestart);
+            m.setDate(m.getDate() + 11);
+            return m.toISOString().split('T')[0];
+        });
+
+        // Watch fields
+        watch(
+            () => [self.form.datestart, self.form.dateend],
+            () => self.calculateDays(),
+            { immediate: true }
+        );
+
+        // Reset form
+        self.resetForm = function () {
+            $('#select2-daftar-karyawan').val('').trigger('change');
+            document.getElementById('button-reset').click();
+            self.form.totalDays = '0 hari';
+        };
+
+        // Submit handler
+        self.handleSubmit = async function () {
+            showSwalLoading();
+            if (self.jenis.value === 'lembur') await self.handleSubmitLembur();
+            else await self.handleSubmitCuti();
+        };
+
+        self.handleSubmitLembur = async function () {
+            try {
+                const payload = new FormData();
+                payload.append('date_start', self.form.datestart);
+                payload.append('date_end', self.form.dateend);
+                payload.append('total_days', self.form.totalDays);
+                payload.append('keterangan', self.form.keterangan);
+                payload.append('file', self.form.file);
+
+                const res = await fetch(`${self.apiBase}/lembur/`, {
+                    method: 'POST', headers: { 'X-CSRFToken': CSRF_TOKEN }, body: payload
+                });
+                if (!res.ok) return onError(res);
+                showSwal('success', 'Berhasil', 'Data lembur berhasil disimpan!');
+                self.resetForm(); DT.refresh('lembur');
+            } catch (err) {
+                onError(err);
+            }
+        };
+
+        self.handleSubmitCuti = async function () {
+            try {
+                const payload = new FormData();
+                payload.append('jenis', self.jenis.value);
+                payload.append('date_start', self.form.datestart);
+                payload.append('date_end', self.form.dateend);
+                payload.append('total_days', self.form.totalDaysValue);
+                payload.append('keterangan', self.form.keterangan);
+                payload.append('file', self.form.file);
+
+                const res = await fetch(`${self.apiBase}/cuti/`, {
+                    method: 'POST', headers: { 'X-CSRFToken': CSRF_TOKEN }, body: payload
+                });
+                if (!res.ok) {
+                    if (res.status === 400) {
+                        const data = await res.json();
+                        if (data.errors?.date_start) return onError(res, 'Terjadi Kesalahan', data.errors.date_start);
+                    }
+                    return onError(res);
+                }
+                showSwal('success', 'Berhasil', 'Data cuti berhasil disimpan!');
+                self.resetForm(); DT.refresh(self.jenis.value);
+            } catch (err) {
+                onError(err);
+            }
+        };
+
+        // Lifecycle
+        onMounted(async () => await self.getDaftarKaryawan());
+    }
+
+    createApp({ setup() { return new App(); } }).mount('#kt_app_content_container');
+</script>
+{% endblock %}

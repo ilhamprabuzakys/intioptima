@@ -1,0 +1,363 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block hero %}
+<section-header title="{% trans 'Tentang Kami' %}" desc="{% trans 'Berikut merupakan informasi mengenai perusahaan kami' %}"></section-header>
+{% endblock hero %}
+
+{% block css %}
+  <style>
+        :root {
+            --carousel-bg-color: #000;
+            --carousel-item-height: 550px;
+            --carousel-item-object-fit: contain;
+        }
+
+        .carousel-inner {
+            background-color: var(--carousel-bg-color);
+        }
+
+        .carousel-item img {
+            height: var(--carousel-item-height);
+            width: -moz-available;
+            width: -webkit-fill-available;
+            width: fill-available;
+            object-fit: var(--carousel-item-object-fit);
+        }
+
+        .organization-img {
+          width: -moz-available;
+          width: -webkit-fill-available;
+          width: fill-available;
+      }
+
+      .dg-team-single img {
+        width: -moz-available;
+        width: -webkit-fill-available;
+        width: fill-available;
+    }
+
+    .designation-box a {
+        cursor: pointer;
+    }
+
+    .border-box {
+        border: 3px solid #cdcdcd !important;
+    }
+
+    .thumbnail img {
+      max-height: 250px;
+      width: -moz-available;
+      width: -webkit-fill-available;
+      width: fill-available;
+      object-fit: cover;
+  }
+    </style>
+{% endblock css %}
+
+{% block content %}
+<section class="our-story-section pt-60 pb-120" style="background: url('assets/assets/home/img/shape/dot-dot-wave-shape.svg')no-repeat left bottom" id="history">
+  <div class="container">
+      <div class="row justify-content-between" data-aos="fade-up">
+          <div class="col-lg-5 col-md-12 d-flex align-items-end order-lg-1">
+              <div class="section-heading">
+                  <h4 class="h5 text-primary">{% trans 'Our Story' %}</h4>
+                  <h2>{% trans 'Sejarah Perusahaan' %}</h2>
+                  <p>
+                    <b>Inti Optima Teknologi</b> {% trans "atau biasa disebut sebagai" %} <b>Iotekno</b> {% trans "eksis dengan tujuan utama untuk memegang teguh kepercayaan dan akan melayanani kebutuhan Teknologi/Sistem Informasi dari klien," %}
+                    {% trans "Didalam menjalankan usahanya" %} <b>Inti Optima Teknologi</b> {% trans "akan selalu melakukan analisa kebutuhan dari perusahaan pengguna dan menjelaskan struktur kerja yang paling efektif bagi perusahaan pengguna." %}
+                    <b>Inti Optima Teknologi</b> {% trans "didirikan di Bandung pada tanggal 1 Januari 2017, yang bergerak dalam bidang penyedia perangkat dan jasa layanan Teknologi/Sistem Informasi," %}
+                    <b>Inti Optima Teknologi</b> {% trans "berbadan hukum Perseroan Terbatas, di dalam perkembangannya PT." %} <b>Inti Optima Teknologi</b> {% trans "telah menjalin hubungan dengan berbagai pihak dan juga penyedia perangkat Teknologi/Sistem Informasi untuk menghadirkan layanan terbaik dibidangnya" %}
+                  </p>
+              </div>
+          </div>
+          <div class="col-lg-6 col-md-12 order-lg-0">
+              <div id="kantorImages" class="carousel slide" data-bs-ride="carousel">
+                  <div class="carousel-indicators">
+                      <button type="button" data-bs-target="#kantorImages" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                      <button type="button" data-bs-target="#kantorImages" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                      <button type="button" data-bs-target="#kantorImages" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                  </div>
+                  <div class="carousel-inner rounded">
+                      <div class="carousel-item active">
+                          <img src="assets/assets/images/kantor/image-1.jpg" alt="Gambar 1">
+                          <!-- <div class="carousel-caption d-none d-md-block">
+                              <small class="text-light">Tampilan kantor dari samping kiri.</small>
+                          </div> -->
+                      </div>
+                      <div class="carousel-item">
+                          <img src="assets/assets/images/kantor/image-2.jpg" alt="Gambar 2">
+                          <!-- <div class="carousel-caption d-none d-md-block">
+                              <small class="text-light">Tampilan kantor dari depan.</small>
+                          </div> -->
+                      </div>
+                      <div class="carousel-item">
+                          <img src="assets/assets/images/kantor/image-3.jpg" alt="Gambar 3">
+                          <!-- <div class="carousel-caption d-none d-md-block">
+                              <small class="text-secondary">Tampilan kantor dari depan agak kedalam.</small>
+                          </div> -->
+                      </div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#kantorImages" data-bs-slide="prev">
+                      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                      <span class="visually-hidden">Previous</span>
+                  </button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#kantorImages" data-bs-slide="next">
+                      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                      <span class="visually-hidden">Next</span>
+                  </button>
+              </div>
+          </div>
+      </div>
+  </div>
+</section>
+
+<hr>
+
+<section class="team-section ptb-120" id="team">
+  <div class="container">
+      <div class="row justify-content-center">
+          <div class="col-lg-6 col-md-12">
+              <div class="section-heading text-center">
+                  <h5 class="h6 text-primary">{% trans "Team Kami" %}</h5>
+                  <h2>{% trans "Orang-orang yang terlibat" %}</h2>
+                  <p>{% trans "Berikut merupakan orang-orang hebat dan bertalenta pada perusahaan kami" %}..</p>
+              </div>
+          </div>
+      </div>
+
+      <div class="p-5" data-aos="fade-up">
+          <img src="assets/images/organisasi.png" alt="Organisasi Image" class="organization-img" />
+      </div>
+  </div>
+</section>
+
+<hr>
+
+<section class="dg-team-section pb-100 position-relative z-1 overflow-hidden ptb-120" x-data="data">
+  <img src="assets/assets/home/img/digital-agency/team-curve-left.png" alt="team curve" class="position-absolute left tm-curve top-0 h-100 z--1 d-none d-xxl-block">
+  <img src="assets/assets/home/img/digital-agency/team-curve-right.png" alt="team curve" class="position-absolute right tm-curve top-0 z--1 h-100 d-none d-xxl-block">
+  <img src="assets/assets/home/img/digital-agency/team-line.png" alt="line shape" class="position-absolute team-line z--1 bottom-0">
+  <span class="dg-circle-style-1 dg-circle-1 rounded-circle position-absolute z--1"></span>
+  <span class="dg-circle-style-2 dg-circle-2 rounded-circle position-absolute z--1"></span>
+  <div class="container">
+      <div class="row align-items-center g-4">
+          <div class="col-xl-5 col-lg-6">
+              <div class="dg-team-content text-center text-lg-start mb-4 mb-lg-0">
+                  <span class="fw-bold text-dg-primary mb-2">{% trans "Arsip Perusahaan" %}</span>
+                  <h2 class="mb-4 clr-text">{% trans "Legalitas Perusahaan" %}</h2>
+                  <p class="mb-40">{% trans "Berikut merupakan legalitas perusahaan seperti" %}<br><b>{% trans "Akta Pendirian" %}</b>, <b>{% trans "NIB" %}</b>, dan <b>{% trans "NPWP" %}</b>.</p>
+                  <a href="javascript:;" onclick="shareToWhatsApp()" class="btn dg-primary-btn rounded-pill">
+                      <i class="fas fa-phone me-2"></i>
+                      {% trans "Butuh informasi lebih lanjut? Klik disini" %}</a>
+              </div>
+          </div>
+          <div class="col-xl-7 col-lg-6">
+              <div class="dg-team-single row">
+                  <div class="col-md-4 rounded-3 mb-3" @click="showDokumen('akta-pendirian')">
+                      <div class="position-relative overflow-hidden dg-team-single border-box">
+                          <img src="assets/assets/images/kantor/bio/akta-pendirian-w.png" alt="team" class="img-fluid">
+                          <div class="designation-box border-box bg-white rounded-3 text-center">
+                              <h6 class="heading-dg-color mb-0">{% trans "Akta Pendirian" %}</h6>
+                              <a class="fs-sm d-block">{% trans "Lihat detail" %}</a>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-md-4 rounded-3 mb-3" @click="showDokumen('nib')">
+                      <div class="position-relative overflow-hidden dg-team-single border-box">
+                          <img src="assets/assets/images/kantor/bio/nomor-induk-w.png" alt="team" class="img-fluid">
+                          <div class="designation-box border-box bg-white rounded-3 text-center">
+                              <h6 class="heading-dg-color mb-0">NIB</h6>
+                              <a class="fs-sm d-block">{% trans "Lihat detail" %}</a>
+                          </div>
+                      </div>
+                  </div>
+                  <div class="col-md-4 rounded-3 mb-3" @click="showDokumen('npwp')">
+                      <div class="position-relative overflow-hidden dg-team-single border-box">
+                          <img src="assets/assets/images/kantor/bio/npwp-w.png" alt="team" class="img-fluid">
+                          <div class="designation-box border-box bg-white rounded-3 text-center">
+                              <h6 class="heading-dg-color mb-0">NPWP</h6>
+                              <a class="fs-sm d-block">{% trans "Lihat detail" %}</a>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </div>
+</section>
+
+<hr>
+
+<section id="open-positions" class="open-jobs ptb-120" id="lowongan-pekerjaan">
+  <div class="container">
+      <div class="row align-items-center justify-content-between">
+          <div class="col-lg-4 col-md-12">
+              <div class="section-heading">
+                  <h4 class="h5 text-primary">{% trans "Loker" %}</h4>
+                  <h2>{% trans "Lowongan Pekerjaan Yang Tersedia" %}</h2>
+              </div>
+          </div>
+          <div class="col-lg-7 col-md-12">
+              <p>{% trans "Di perusahaan kami Lowongan Pekerjaan yang tersedia mencakup 3 kategori pekerjaan, mulai dari" %} <b>{% trans "Admin" %}</b>, <b>Developer</b>, dan <b>Designer</b>. </p>
+          </div>
+      </div>
+
+
+      <div class="row g-4 justify-content-center" data-aos="fade-up">
+          <div class="col-xl-4">
+              <article class="dg-blog-card bg-white rounded-3">
+                  <div class="thumbnail overflow-hidden rounded-3 mb-30">
+                      <a href="#"><img src="assets/assets/images/page/loker/web-developer.jpg" alt="thumbnail" class="img-fluid"></a>
+                  </div>
+                  <a href="javascript:;" class="d-inline-block text-primary badge bg-primary-soft">Developer</a>
+                  <a href="#">
+                      <h5 class="mb-3 mt-3">Junior Web Developer.</h5>
+                  </a>
+                  <p class="mb-4">
+                      <span class="d-block">
+                          <i class="fas fa-graduation-cap me-2"></i>
+                          S1
+                      </span>
+                      <span class="d-block">
+                          <i class="fas fa-hammer me-2"></i>
+                          Laravel, Django, Javascript ...
+                      </span>
+                      <span class="d-block">
+                          <span class="me-3 fw-bold">$</span> {% trans "Kompetitif" %}
+                      </span>
+                  </p>
+                  <a href="#" class="read-more-link text-danger text-decoration-none">{% trans "Tutup" %} <i
+                       class="fas fa-xmark ms-2"></i></a>
+              </article>
+          </div>
+          <div class="col-xl-4">
+              <article class="dg-blog-card bg-white rounded-3">
+                  <div class="thumbnail overflow-hidden rounded-3 mb-30">
+                      <a href="#"><img src="assets/assets/images/page/loker/mobile-developer.jpg" alt="thumbnail" class="img-fluid"></a>
+                  </div>
+                  <a href="blog.html" class="d-inline-block text-primary badge bg-primary-soft">Developer</a>
+                  <a href="#">
+                      <h5 class="mb-3 mt-3">Junior Mobile Developer.</h5>
+                  </a>
+                  <p class="mb-4">
+                      <span class="d-block">
+                          <i class="fas fa-graduation-cap me-2"></i>
+                          S1
+                      </span>
+                      <span class="d-block">
+                          <i class="fas fa-hammer me-2"></i>
+                          Laravel, Django, Javascript ...
+                      </span>
+                      <span class="d-block">
+                          <span class="me-3 fw-bold">$</span> {% trans "Kompetitif" %}
+                      </span>
+                  </p>
+                  <a href="#" class="read-more-link text-danger text-decoration-none">{% trans "Tutup" %} <i
+                       class="fas fa-xmark ms-2"></i></a>
+              </article>
+          </div>
+          <div class="col-xl-4">
+              <article class="dg-blog-card bg-white rounded-3">
+                  <div class="thumbnail overflow-hidden rounded-3 mb-30">
+                      <a href="#"><img src="assets/assets/images/page/loker/administrator.jpg" alt="thumbnail" class="img-fluid"></a>
+                  </div>
+                  <a href="blog.html" class="d-inline-block text-success badge bg-success-soft">{% trans "Admin" %}</a>
+                  <a href="#">
+                      <h5 class="mb-3 mt-3">Finance Admin.</h5>
+                  </a>
+                  <p class="mb-4">
+                      <span class="d-block">
+                          <i class="fas fa-graduation-cap me-2"></i>
+                          SMK
+                      </span>
+                      <span class="d-block">
+                          <i class="fas fa-hammer me-2"></i>
+                          Excel, Word, PPT ...
+                      </span>
+                      <span class="d-block">
+                          <span class="me-3 fw-bold">$</span> {% trans "Kompetitif" %}
+                      </span>
+                  </p>
+                  <a href="#" class="read-more-link text-danger text-decoration-none">{% trans "Tutup" %} <i
+                       class="fas fa-xmark ms-2"></i></a>
+              </article>
+          </div>
+      </div>
+  </div>
+</section>
+
+<hr>
+
+<section class="office-address-section ptb-120" id="lokasi">
+  <div class="container">
+      <div class="row justify-content-center">
+          <div class="col-lg-6 col-md-12">
+              <div class="section-heading text-center">
+                  <h4 class="h5 text-primary">{% trans "Tempat kami bekerja" %}</h4>
+                  <h2>{% trans "Lokasi Kami" %}</h2>
+                  <p>
+                      {% trans "Tempat kami beroperasi atau bekerja untuk memenuhi kebutuhan" %}
+                      <br />{% trans "pelanggan kami" %}.
+                  </p>
+              </div>
+          </div>
+      </div>
+      <div class="row">
+          <div class="col-lg-8 col-md-12 mt-4 mt-lg-0 mt-xl-0">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d15842.146586553456!2d107.6364725!3d-6.9458434!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e9fffff43ae3%3A0x726f3196d6477675!2sPT.%20INTI%20OPTIMA%20TEKNOLOGI!5e0!3m2!1sen!2sid!4v1713599186663!5m2!1sen!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="col-lg-4 col-md-12 mt-4 mt-lg-0 mt-xl-0">
+              <div class="mb-3">
+                  <h5 class="h6">{% trans "Alamat" %}</h5>
+                  <p class="mb-0">Jl. Idi Adimadja 1 No.7, Gumuruh, Kec. Batununggal, Kota
+                    Bandung, Jawa Barat 40275.</p>
+              </div>
+              <div class="mb-3">
+                  <h5 class="h6">{% trans "Telepon" %}</h5>
+                  <a class="mb-0" href="tel:+628112263012">+62 811-2263-012</a>
+              </div>
+              <div class="mb-3">
+                  <h5 class="h6">Email</h5>
+                  <a class="mb-0" href="mailto:inti.optima.t@gmail.com"
+                    >inti.optima.t@gmail.com</a
+                  >
+              </div>
+              <div class="mb-3">
+                  <h5 class="h6">{% trans "Media Sosial" %}</h5>
+                  <ul class="list-unstyled list-inline footer-social-list mb-0">
+                      <li class="border-secondary list-inline-item"><a href="https://www.facebook.com/profile.php?id=100080966640459"><i class="fab fa-facebook-f"></i></a></li>
+                      <li class="border-secondary list-inline-item"><a href="https://www.instagram.com/iotbusiness/"><i class="fab fa-instagram"></i></a></li>
+                      <li class="border-secondary list-inline-item"><a href="https://www.tiktok.com/@iotbusiness"><i class="fab fa-tiktok"></i></a></li>
+                  </ul>
+              </div>
+          </div>
+      </div>
+  </div>
+</section>
+{% endblock content %}
+
+{% block js %}
+<script>
+  const { ref, reactive, onMounted, createApp } = Vue;
+
+  function App() {
+    const self = this;
+
+    onMounted(async () => {
+    });
+
+    return reactive(self)
+  }
+
+  const app = createApp({
+    delimiters: VUE_DELIMITERS,
+    setup() {
+      return new App()
+    }
+  })
+</script>
+
+{% include "layout/partials/landing-layout/components.html" %}
+{% endblock js %}

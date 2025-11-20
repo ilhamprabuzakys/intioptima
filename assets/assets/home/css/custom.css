@@ -1,0 +1,103 @@
+/* --------------------------
+ * COLORS
+----------------------------- */
+.bg-company {
+    background: linear-gradient(101.61deg, #0b9743 3.52%, #34a949 97.73%) !important;
+}
+
+/* --------------------------
+ * UTILITY
+----------------------------- */
+.vertical-align-top {
+    vertical-align: top;
+}
+
+.vertical-align-middle {
+    vertical-align: middle;
+}
+
+.vertical-align-baseline {
+    vertical-align: baseline;
+}
+
+.vertical-align-bottom {
+    vertical-align: bottom;
+}
+
+.mx-n4 {
+    margin-left: -4rem !important;
+    margin-right: -4rem !important;
+}
+
+.mx-n5 {
+    margin-left: -5rem !important;
+    margin-right: -5rem !important;
+}
+
+/* --------------------------
+ * HEADER
+----------------------------- */
+.logo-text {
+    font-family: 'Itim';
+    letter-spacing: 0.9px;
+}
+
+.logo-text-color {
+    color: #606060;
+}
+
+.offcanvas-logo-img {
+    /* height: 30px;
+    width: -moz-available; */
+    max-height: 100px;
+}
+
+.main-menu li.nav-item {
+    position: relative !important;
+}
+
+
+/* --------------------------
+ * WhatsApp Help Desk
+----------------------------- */
+section {
+	overflow-x: hidden;
+}
+
+.whatsapp-ico {
+    position: fixed;
+    bottom: 0;
+    right: 10px;
+    margin-bottom: 1rem;
+    display: flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: #29d129;
+    color: #fff;
+    fill: #fff;
+    padding: 4px;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+    border-radius: 100%;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    line-height: 1;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+    z-index: 1031;
+ }
+
+ .whatsapp-ico:hover {
+    box-shadow: 2px 2px 11px rgba(0, 0, 0, 0.7);
+ }
+
+
+ /* --------------------------
+  * FOOTER
+ ----------------------------- */
+ .footer-social-list li {
+    border: 2px solid rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+}

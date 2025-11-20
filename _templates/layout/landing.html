@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <!--required meta tags-->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+
+    <!--twitter og-->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Inti Optima Teknologi">
+    <meta name="twitter:description" content="Inti Optima Teknologi, Iotekno, IOT..">
+    <meta name="twitter:image" content="#">
+
+    <!--facebook og-->
+    <meta property="og:url" content="#">
+    <meta property="og:title" content="Inti Optima Teknologi">
+    <meta property="og:description" content="Inti Optima Teknologi, Iotekno, IOT.">
+    <meta property="og:image" content="#">
+    <meta property="og:image:secure_url" content="#">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="600">
+
+    <!--meta-->
+    <meta name="description" content="Inti Optima Teknologi, Iotekno, IOT..">
+    <meta name="author" content="Ilham">
+
+    <!--favicon icon-->
+    <link rel="shortcut icon" href="{% static 'media/logos/logo.png' %}" type="image/x-icon">
+
+    <!--title-->
+    <title>
+        {% block page_title %}
+            {% if title == 'Home' %}
+            Inti Optima Teknologi
+            {% else %}
+                {% block title %}
+                {{ title }}
+
+                {% endblock title %} | Inti Optima Teknologi
+            {% endif %}
+        {% endblock page_title %}
+    </title>
+
+    <!-- Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Itim&family=Protest+Riot&family=Staatliches&display=swap" rel="stylesheet">
+    <!-- Font -->
+
+    <!--build:css-->
+    <link rel="stylesheet" href="{% static 'assets/home/css/main.css' %}">
+    <!-- endbuild -->
+
+    <!-- User CSS -->
+    <link rel="stylesheet" href="{% static 'assets/home/css/custom.css' %}">
+
+    {% block vue %}
+    <!-- Vue JS -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    {% endblock vue %}
+
+    <!-- Page CSS -->
+    {% block css %}{% endblock css %}
+    <!--/ Page CSS -->
+</head>
+
+<body>
+    <!--preloader start-->
+    <div id="preloader" class="bg-light-subtle">
+        <div class="preloader-wrap">
+            <img src="{% static 'assets/images/LOGO.png' %}" alt="logo" class="img-fluid preloader-icon" style="width: 60px; height: 50px">
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+    <!--preloader end-->
+
+    <!--main content wrapper start-->
+    <div class="main-wrapper bg-soft-blue">
+        {% include "layout/partials/landing-layout/header.html" %}
+
+        <!-- Main -->
+        <main id="root">
+            {% block hero %}{% endblock hero %}
+            {% block content %}
+            {% endblock content %}
+        </main>
+        <!--/ Main -->
+
+        {% include "layout/partials/landing-layout/footer.html" %}
+    </div>
+
+    <a class="whatsapp-ico d-none" onclick="shareToWhatsApp()" style="right: 0 !important">
+        <svg viewBox="0 0 32 32">
+            <path d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.043-.53-.043-.302 0-.53.115-.746.315-.688.645-1.032 1.318-1.06 2.264v.114c-.015.99.472 1.977 1.017 2.78 1.23 1.82 2.506 3.41 4.554 4.34.616.287 2.035.888 2.722.888.817 0 2.15-.515 2.478-1.318.13-.33.244-.73.244-1.088 0-.058 0-.144-.03-.215-.1-.172-2.434-1.39-2.678-1.39zm-2.908 7.593c-1.747 0-3.48-.53-4.942-1.49L7.793 24.41l1.132-3.337a8.955 8.955 0 0 1-1.72-5.272c0-4.955 4.04-8.995 8.997-8.995S25.2 10.845 25.2 15.8c0 4.958-4.04 8.998-8.998 8.998zm0-19.798c-5.96 0-10.8 4.842-10.8 10.8 0 1.964.53 3.898 1.546 5.574L5 27.176l5.974-1.92a10.807 10.807 0 0 0 16.03-9.455c0-5.958-4.842-10.8-10.802-10.8z" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+    <div class="modal fade" id="dokumenModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Dokumen Perusahaan - <span class="fw-semibold" id="dokumenTitle"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img src="/assets/assets/images/kantor/bio/npwp-w.png" alt="not found" class="img-fluid">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-sm btn-secondary text-white" data-bs-dismiss="modal">
+                        <i class="fas fa-xmark me-2"></i> Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% block modal %}
+    {% endblock modal %}
+
+    <!-- Plugins -->
+    <!--build:js-->
+    <script src="{% static 'assets/home/js/vendors/jquery-3.6.0.min.js' %}"></script>
+    <script src="{% static 'assets/home/js/vendors/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'assets/home/js/vendors/swiper-bundle.min.js' %}"></script>
+    <script src="{% static 'assets/home/js/vendors/jquery.magnific-popup.min.js' %}"></script>
+    <script src="{% static 'assets/home/js/vendors/parallax.min.js' %}"></script>
+    <script src="{% static 'assets/home/js/vendors/aos.js' %}"></script>
+    <script src="{% static 'assets/home/js/vendors/massonry.min.js' %}"></script>
+    <script src="{% static 'assets/home/js/app.js' %}"></script>
+    <!--endbuild-->
+
+    <!-- Plugins -->
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+    <!-- / Plugins -->
+
+    <!-- Helpers -->
+    <script src="{% static 'assets/home/js/helpers.js' %}"></script>
+
+    <!-- Custom -->
+    <script src="{% static 'assets/home/js/custom.js' %}"></script>
+
+    <script>
+        const LANGUAGE_CODE = '{{ request.LANGUAGE_CODE|upper }}'
+        const CSRF_TOKEN = '{{ csrf_token }}'
+        const VUE_DELIMITERS = ['[[', ']]']
+
+        const shareToWhatsApp = (text, phone) => {
+            const phoneNumber = phone ?? "628112263012";
+            const defaultText = LANGUAGE_CODE === 'EN' ? 'Hi Inti Optima Teknologi, I have some questions about your service.' : 'Halo Inti Optima Teknologi, saya memiliki beberapa pertanyaan terhadap layanan anda.'
+            const textMessage = text ?? defaultText;
+            const message = encodeURIComponent(textMessage);
+            const whatsappUrl = "https://api.whatsapp.com/send";
+            const finalUrl = `${whatsappUrl}/?phone=${phoneNumber}&text=${message}`;
+
+            window.open(finalUrl, '_blank');
+        }
+
+        $(() => {
+            const langOptions = document.querySelectorAll('.lang-option');
+
+            langOptions.forEach(option => {
+                option.addEventListener('click', async function (e) {
+                    e.preventDefault();
+                    const selectedLang = this.getAttribute('data-lang');
+
+                    console.log('-> Change language to:', selectedLang);
+
+                    const response = await axios.post("{% url 'set_language' %}", `language=${selectedLang}`, {
+                        headers: {
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'X-CSRFToken': CSRF_TOKEN
+                        }
+                    });
+
+                    if (response.status === 200) {
+                        window.location.reload()
+                    }
+                });
+            });
+        })
+
+        axios.defaults.headers.common['X-CSRFToken'] = CSRF_TOKEN
+    </script>
+
+    <!-- Page Js -->
+    {% block js %}
+    {% endblock js %}
+    <!--/ Page Js -->
+</body>
+
+</html>

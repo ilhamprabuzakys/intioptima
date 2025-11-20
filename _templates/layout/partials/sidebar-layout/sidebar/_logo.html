@@ -1,0 +1,19 @@
+<div class="app-sidebar-logo d-flex align-items-center justify-content-between px-6" id="kt_app_sidebar_logo">
+	<a href="/">
+		{% getHtmlAttribute 'body' 'data-kt-app-layout' as bodyAttribute %}
+		{% if bodyAttribute == 'dark-sidebar' %}
+			<img alt="Logo" src="{% static 'media/img/logo_iot.png' %}" class="h-50px app-sidebar-logo-default" />
+            <span class="fw-bold text-white fs-3 ms-4 app-sidebar-logo-default" style="font-family: 'Audiowide'; letter-spacing: 1px">IOTEKNO</span>
+        {% elif bodyAttribute == 'light-sidebar' %}
+			<img alt="Logo" src="{% static 'media/img/logo_iot.png' %}" class="theme-light-show h-50px app-sidebar-logo-default" />
+			<img alt="Logo" src="{% static 'media/img/logo_iot.png' %}" class="theme-dark-show h-50px app-sidebar-logo-default" />
+            <span class="fw-bold text-white fs-3 ms-4 app-sidebar-logo-default" style="font-family: 'Audiowide'; letter-spacing: 1px">IOTEKNO</span>
+		{% endif %}
+		<img alt="Logo" src="{% static 'media/img/logo_iot.png' %}" class="h-50px app-sidebar-logo-minimize" />
+	</a>
+	<div x-data="{ isSidebarMinimize: false }" x-on:click="isSidebarMinimize = !isSidebarMinimize" class="app-sidebar-toggle btn btn-icon btn-shadow btn-sm btn-color-muted btn-active-color-primary body-bg h-30px w-30px position-absolute top-50 start-100 translate-middle rotate" data-kt-toggle="true" data-kt-toggle-target="body" data-kt-toggle-name="app-sidebar-minimize" style="background-color: #000 !important;
+  border-color: #128029 !important;
+  border-width: 2px !important;">
+		<i class="fas" x-bind:class="{'fa-arrow-left': !isSidebarMinimize, 'fa-arrow-right': isSidebarMinimize}"></i>
+	</div>
+</div>

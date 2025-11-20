@@ -1,0 +1,119 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block hero %}
+<section-header title="{% trans 'E-Katalog' %}" desc="{% trans 'Berikut merupakan beberapa data katalog dari perusahaan kami.' %}"></section-header>
+{% endblock hero %}
+
+{% block content %}
+<section class="giat-perusahaan ptb-120">
+  <div class="container">
+      <div class="row justify-content-center">
+          <div class="col-md-10 col-lg-6">
+              <div class="section-heading text-center" data-aos="fade-up">
+                  <h4 class="h5 text-primary">{% trans "Daftar Data" %}</h4>
+                  <h2>{% trans "E-Katalog" %}</h2>
+                  <p>{% trans "Berikut merupakan beberapa data katalog dari perusahaan kami." %}</p>
+              </div>
+          </div>
+      </div>
+
+      
+      <!-- Toggle View Button -->
+      <div class="d-flex justify-content-end mb-3" v-if="!loading">
+        <button class="btn btn-outline-success me-2" :class="{ active: viewType === 'one' }" @click="viewType = 'one'">
+          <i class="fas fa-align-justify"></i>
+        </button>
+        <button class="btn btn-outline-success" :class="{ active: viewType === 'two' }" @click="viewType = 'two'">
+          <i class="fas fa-columns"></i>
+        </button>
+      </div>
+
+      <!-- Loading Spinner -->
+      <div class="d-flex justify-content-center" v-if="loading">
+        <div class="spinner-border text-success" role="status">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+      </div>
+
+      <!-- One Column Layout -->
+  <div v-if="!loading && viewType === 'one'" class="row">
+    <div class="col-12 mb-4" v-for="item in data" :key="item.judul">
+      <div class="card mb-3">
+        <div class="row g-0">
+          <div class="col-md-4">
+            <img :src="item.gambar" :alt="item.judul" class="img-fluid rounded w-100"
+              style="height: 250px; object-fit: cover" />
+          </div>
+          <div class="col-md-8 d-flex align-items-center">
+            <div class="card-body ps-5">
+              <h3 class="card-title fw-bold" v-text="item.judul"></h3>
+              <p class="card-text" v-text="item.konten"></p>
+              <div class="d-flex justify-content-end">
+                <a :href="item.link" class="btn btn-success" target="_blank">
+                  <i class="fas fa-arrow-right me-2"></i> {% trans "Pelajari lebih lanjut" %}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Two Column Layout -->
+  <div v-else-if="!loading" class="row row-cols-1 row-cols-md-2 g-4">
+    <div class="col" v-for="item in data" :key="item.judul">
+      <div class="card h-100">
+        <img :src="item.gambar" class="card-img-top" :alt="item.judul" style="height: 250px; object-fit: cover" />
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-bold" v-text="item.judul"></h5>
+          <p class="card-text" v-text="item.konten"></p>
+          <div class="mt-auto d-flex justify-content-end">
+            <a :href="item.link" class="btn btn-success" target="_blank">
+              <i class="fas fa-arrow-right me-2"></i> {% trans "Pelajari lebih lanjut" %}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+      
+  </div>
+</section>
+
+{% endblock content %}
+
+{% block js %}
+<script>
+  const { ref, reactive, onMounted, createApp } = Vue;
+
+  function App() {
+    const self = this;
+
+    self.viewType = ref('one')
+
+    self.loading = ref(true)
+
+    self.data = ref([])
+
+    onMounted(async () => {
+      const response = await axios('/api/v1/katalog/');
+      self.data.value = response.data.results;
+      self.loading.value = false
+    });
+
+    return reactive(self)
+  }
+
+  const app = createApp({
+    delimiters: VUE_DELIMITERS,
+    setup() {
+      return new App()
+    }
+  })
+</script>
+
+{% include "layout/partials/landing-layout/components.html" %}
+{% endblock js %}

@@ -1,0 +1,103 @@
+{% load static %}
+<div class="overflow-x-hidden">
+    <div class="aiart-footer-top py-5 bg-white text-dark">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-4 mb-md-4 mb-lg-0">
+                    <div class="footer-single-col">
+                        <div class="footer-logo mb-4">
+                            <img src="{%static 'images/LOGO.png' %}" alt="logo" class="img-fluid d-inline logo-white"
+                                style="width: 45px" />
+                            <span class="ms-3 align-middle text-dark logo-text logo-text-color fw-bold text-uppercase"
+                                style="font-family: Open Sans">Inti Optima Teknologi</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-12 col-lg-8 mt-4 mt-md-0 mt-lg-0">
+                    <hr class="d-lg-none d-block mx-n4 mb-lg-0 mb-5 text-secondary" />
+                    <div class="row w-100 justify-content-end">
+                        <div
+                            class="col-md-6 col-lg-4 mt-4 mt-md-0 mt-lg-0 d-flex justify-content-lg-end justify-content-sm-center">
+                            <div class="footer-single-col">
+                                <h3 class="text-primary text-decoration-underline">
+                                    Sub Halaman
+                                </h3>
+                                <ul class="list-unstyled footer-nav-list mb-lg-0">
+                                    <li>
+                                        <a href="{% url 'landing:about' %}#Sejarah"
+                                            class="text-decoration-none text-dark">Sejarah Perusahaan</a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'landing:about' %}#Team"
+                                            class="text-decoration-none text-dark">Struktur Perusahaan</a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'landing:about' %}#Loker"
+                                            class="text-decoration-none text-dark">Lowongan Pekerjaan</a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'landing:about' %}#Lokasi"
+                                            class="text-decoration-none text-dark">Lokasi</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div
+                            class="col-md-6 col-lg-4 mt-4 mt-md-0 mt-lg-0 d-flex justify-content-lg-end justify-content-sm-center">
+                            <div class="footer-single-col">
+                                <h3 class="text-primary text-decoration-underline">
+                                    Halaman Utama
+                                </h3>
+                                <ul class="list-unstyled footer-nav-list mb-lg-0">
+                                    <li>
+                                        <a href="{% url 'landing:index' %}"
+                                            class="text-decoration-none text-dark">Beranda</a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'landing:portofolio' %}"
+                                            class="text-decoration-none text-dark">Portfolio</a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'landing:katalog' %}"
+                                            class="text-decoration-none text-dark">E-Katalog</a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'landing:about' %}"
+                                            class="text-decoration-none text-dark">Tentang Kami</a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'landing:about' %}#Kontak"
+                                            class="text-decoration-none text-dark">Kontak</a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-between align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <small class="text-muted">© 2024 <strong>Inti Optima Teknologi.</strong> All rights
+                        reserved.</small>
+                    <div class="col-md-6 text-center text-md-end">
+                        <div class="social-icons">
+                            <a href="https://www.facebook.com/profile.php?id=100080966640459" class="facebook"
+                                target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://www.instagram.com/iotbusiness/" class="instagram" target="_blank"
+                                rel="noopener noreferrer">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://www.tiktok.com/@iotbusiness" class="tiktok" target="_blank"
+                                rel="noopener noreferrer">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" {% printHtmlAttributes 'html' %}>
+    <head>
+        <title>{% block title %}{{ title }}{% endblock title %} - IOT</title>
+        <meta charset="utf-8"/>
+        <meta name="description" content=""/>
+        <meta name="keywords" content=""/>
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:type" content="article" />
+        <meta property="og:title" content="" />
+        <link rel="canonical" href=""/>
+        <link rel="shortcut icon" href="{% includeFavicon %}"/>
+
+        <!-- Alpine Plugins -->
+        <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/mask@3.x.x/dist/cdn.min.js"></script>
+        <!-- Alpine Core -->
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+        {% block css %}
+        {% includeFonts %}
+
+        {% getVendors 'css' as vendors_css %}
+        {% for file in vendors_css %}
+        <link href="{{ file }}" rel="stylesheet" type="text/css" />
+        {% endfor %}
+
+        {% getCustomCss as css %}
+        {% for file in css %}
+        <link href="{% static file %}" rel="stylesheet" type="text/css" />
+        {% endfor %}
+
+        {% getGlobalAssets 'css' as assets_css %}
+        {% for file in assets_css %}
+        <link href="{% static file %}" rel="stylesheet" type="text/css" />
+        {% endfor %}
+        {% endblock css %}
+
+        {% block customCss %}
+        {% endblock customCss %}
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=PT+Mono&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    </head>
+
+    <body {% printHtmlClasses 'body' %} {% printHtmlAttributes 'body' %}>
+
+        {% include 'partials/theme-mode/_init.html' %}
+
+        {% block layout %}
+        {% endblock layout %}
+
+        {% block javascript %}
+        {% getGlobalAssets 'js' as assets_js %}
+        {% for file in assets_js %}
+            <script src="{% static file %}"></script>
+        {% endfor %}
+
+        {% getVendors 'js' as vendors_js %}
+        {% for file in vendors_js %}
+        <script src="{{ file }}"></script>
+        {% endfor %}
+
+        {% getCustomJs as js %}
+        {% for file in js %}
+        <script src="{% static file %}"></script>
+        {% endfor %}
+        <script type="text/javascript">
+            var sidebar_toggle = document.getElementById("kt_app_sidebar_toggle");
+            if ("{{ request.COOKIES.sidebar_minimize_state }}" === "on") {
+                document.body.setAttribute("data-kt-app-sidebar-minimize", "on");
+                sidebar_toggle.setAttribute("data-kt-toggle-state", "active");
+                sidebar_toggle.classList.add("active");
+            }
+        </script>
+        {% endblock javascript %}
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.5.13/vue.global.min.js"
+            integrity="sha512-rgrFBaGRHjj2cy6RtcWr21S4oSicNV/Y3qACuRZZIVdi6hGIXOKZeFTtzFFZCJ7cI4OrwbY7/FGVvaJ5hXJdJg=="
+            crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+        <script>
+            const { ref, watch, reactive, toRefs, computed, createApp, onMounted } = Vue;
+
+            const onError = (data, title = 'Terjadi Kesalahan', message = 'Mohon cek melalui <b>console</b> untuk detailnya!') => {
+                console.error(data);
+                showSwal('error', title, message);
+            };
+
+            const CSRF_TOKEN = "{{ csrf_token }}";
+        </script>
+
+        {% block customJs %}
+        {% endblock customJs %}
+    </body>
+</html>

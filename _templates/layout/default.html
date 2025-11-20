@@ -1,0 +1,50 @@
+{% extends 'layout/master.html' %}
+
+{% block customCss %}
+<style>
+	.menu-title {
+		font-family: 'Space Grotesk', Courier, monospace !important;
+	}
+</style>
+{% endblock customCss %}
+
+{% block layout %}
+
+<div class="d-flex flex-column flex-root" id="kt_app_root">
+	<div class="app-page flex-column flex-column-fluid" id="kt_app_page">
+
+		<div class="d-lg-none container-fluid d-flex align-items-stretch justify-content-between mx-4">
+			<div class="d-flex align-items-center d-lg-none ms-n3 me-1 me-md-2" title="Show sidebar menu">
+				<div class="btn btn-icon btn-active-color-primary w-35px h-35px" id="kt_app_sidebar_mobile_toggle">
+					<i class="fas fa-arrow-right fs-2"></i>
+				</div>
+			</div>
+			<div class="d-flex align-items-center flex-grow-1 flex-lg-grow-0 d-none">
+				<a href="/" class="d-lg-none">
+					<img alt="Logo" src="{% static 'media/img/logo_iot.png' %}" class="h-50px" />
+				</a>
+			</div>
+		</div>
+
+		<div class="app-wrapper flex-column flex-row-fluid mt-5" id="kt_app_wrapper">
+			{% include './partials/sidebar-layout/_sidebar.html' %}
+			<div class="app-main flex-column flex-row-fluid" id="kt_app_main">
+				<div class="d-flex flex-column flex-column-fluid">
+					{% block header %}
+					{% endblock header %}
+					<div id="kt_app_content" class="app-content flex-column-fluid">
+						<div id="kt_app_content_container" class="app-container container-fluid">
+							{% block content %}
+							{% endblock content %}
+						</div>
+					</div>
+				</div>
+				{% include './partials/sidebar-layout/_footer.html' %}
+			</div>
+		</div>
+	</div>
+</div>
+
+{% include 'partials/_scrolltop.html' %}
+
+{% endblock layout %}

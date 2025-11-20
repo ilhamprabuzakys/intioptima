@@ -1,0 +1,4 @@
+<nav class="nav nav-pills nav-justified mb-10 px-10 gap-5">
+    <a class="nav-link border border-3 {% if request.resolver_match.url_name == 'profile' %}bg-success border-success text-white{% endif %}" href="{% url 'dashboards:profile' %}">Profile</a>
+    <a class="nav-link border border-3 {% if request.resolver_match.url_name == 'settings' %}bg-success border-success text-white{% endif %}" href="{% url 'dashboards:settings' %}">Settings</a>
+</nav>

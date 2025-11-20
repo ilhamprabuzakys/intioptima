@@ -1,0 +1,86 @@
+{% load i18n %}
+
+<section class="giat-perusahaan ptb-120">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-6">
+                <div class="section-heading text-center" data-aos="fade-up">
+                    <h4 class="h5 text-primary">{% trans "Update Terbaru" %}</h4>
+                    <h2>{% trans "Giat Perusahaan" %}</h2>
+                    <p>{% trans "Berikut merupakan update terbaru dari perusahaan kami" %}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="position-relative w-100">
+                    <div class="swiper testimonialThreeSwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide" v-for="(item, index) in data" :key="index">
+
+                                <!-- Tipe TEXT -->
+                                <div v-if="item.type === 'text'"
+                                    class="border border-2 p-5 rounded-custom position-relative overflow-hidden">
+                                    <img src="assets/assets/home/img/testimonial/quotes-dot.svg" alt="quotes"
+                                        width="100" class="img-fluid position-absolute left-0 z--1 p-3 swiper-img"
+                                        style="bottom: -90px" />
+                                    <blockquote>
+                                        <h6 v-text="item.title"></h6>
+                                        <div class="mt-3">
+                                            <i class="fas fa-users me-0"></i>
+                                            {% trans "Bersama" %} :
+                                            <span class="text-muted" v-text="item.desc.bersama"></span><br />
+                                            <i class="fas fa-clock me-1"></i>
+                                            {% trans "Waktu" %} :
+                                            <span class="text-muted" v-text="item.desc.waktu"></span><br />
+                                            <i class="fas fa-map-marker-alt me-2"></i>
+                                            {% trans "Lokasi" %} :
+                                            <span class="text-muted" v-text="item.desc.lokasi"></span><br />
+                                        </div>
+                                    </blockquote>
+                                    <img src="assets/assets/home/img/testimonial/quotes.svg" alt="quotes"
+                                        class="position-absolute right-0 bottom-0 z--1 pe-4 pb-4" />
+                                </div>
+
+                                <!-- Tipe PICTURE -->
+                                <div v-else-if="item.type === 'picture'"
+                                    class="single-article border border-2 rounded-custom position-relative overflow-hidden">
+                                    <a href="javascript:;" class="article-img mb-4">
+                                        <img :src="item.desc.src" alt="picture"
+                                            class="img-fluid w-100 h-100px swiper-img" />
+                                    </a>
+                                    <div class="px-3">
+                                        <blockquote>
+                                            <h6 v-text="item.title"></h6>
+                                            <div class="mt-3">
+                                                <i class="fas fa-users me-2"></i>
+                                                {% trans "Bersama" %} :
+                                                <span class="text-muted" v-text="item.desc.bersama"></span><br />
+                                                <i class="fas fa-clock me-2"></i>
+                                                {% trans "Waktu" %} :
+                                                <span class="text-muted" v-text="item.desc.waktu"></span><br />
+                                                <i class="fas fa-map-marker-alt me-2"></i>
+                                                {% trans "Lokasi" %} :
+                                                <span class="text-muted" v-text="item.desc.lokasi"></span><br />
+                                            </div>
+                                        </blockquote>
+                                        <img src="assets/assets/home/img/testimonial/quotes.svg" alt="quotes"
+                                            class="position-absolute right-0 bottom-0 z--1 pe-4 pb-4" />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-nav-control">
+                        <span class="swiper-button-next"></span>
+                        <span class="swiper-button-prev"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>

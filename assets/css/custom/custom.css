@@ -1,0 +1,24 @@
+[v-cloak] {
+    display: none !important;
+}
+
+tr.text-white th {
+    color: white !important;
+}
+
+.main-menu li.nav-item {
+    position: relative !important;
+}
+
+
+.cursor-not-allowed {
+    cursor: not-allowed;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+table img {
+    object-fit: cover !important;
+}

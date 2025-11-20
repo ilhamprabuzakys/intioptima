@@ -1,0 +1,91 @@
+{
+    "company_name": "PT. Inti Optima Teknologi",
+    "brand_name": "Iotekno",
+    "website": "www.intioptima.com",
+    "alternative_website": "iotekno.net",
+    "email": "infoadmin@intioptima.com",
+    "alternative_email": "intioptimat@iotekno.id",
+    "address": "Jln. Idi Adimaja 1 no 7 Gumuruh Batununggal, Bandung - 40275",
+    "phone": "0813 8727 1730",
+    "mission": "To promote Indonesia innovation and industrial competitiveness by advancing measurement science, standards and technology and provide training, mentoring, and recognition to organization in pursuit of performance excellence",
+    "vision": "The Indonesian’s leader in creating critical measurement solutions, technology and promoting equitable standards of Indonesia Business and Technology Excellence Framework",
+    "values": [
+        "Alteration",
+        "Integrity",
+        "Boosting Inclusivity",
+        "Excellence"
+    ],
+    "product_offering": {
+        "hardware": "Provide IT device procurement and network solution",
+        "software": "Provide software customization, smart technology and intelligent systems",
+        "management_training_consultant": "Provide training, mentoring, and recognition to organization in pursuit of performance excellence"
+    },
+    "key_person": {
+        "name": "M. Rachmat Gunawan",
+        "specialization": "Telecommunication and Information Technology, Telco Network Design and Project Management",
+        "education": [
+            "Diploma of Electrical Engineering, STT Telkom Bandung",
+            "Degree of Telecommunication Engineering, STT Telkom Bandung"
+        ],
+        "experience": [
+            {
+                "years": "2005–2016",
+                "company": "PT. INTI Bandung",
+                "roles": [
+                    "GSM Indoor Building Network Design Engineering",
+                    "3G Indoor Building Network Design Engineering",
+                    "Indoor Building Project Manager",
+                    "Cellular Solution Manager",
+                    "Partnership Manager",
+                    "ISP/OSP Implementation Manager"
+                ]
+            },
+            {
+                "years": "2017–2018",
+                "company": "PT. INTENS Bandung",
+                "role": "Chief Executive Officer (CEO)"
+            }
+        ],
+        "trainings": [
+            "2G Indoor Building Training, Telefocal Malaysia",
+            "3G Indoor Building & Optimization Training, Telefocal Singapore",
+            "CCNA Training, Informit Bandung",
+            "PMBOK Training, Informit Bandung",
+            "Leadership Training, MarkPlus Institute Bandung",
+            "Wimax Training, Samsung South Korea",
+            "Radar Ground Controlled Interception (GCI) Training, IKRA Kiev Ukraina"
+        ]
+    },
+    "clients_and_projects": {
+        "BNN": [
+            "Assessment Applications – Psychological Test and Simulation (2022)",
+            "Website Maintenance, Upgrade GUI, Social Media Content Development (2022)",
+            "Employee Information System: Executive Info, SIMPEG API, HR, Performance Modules (2021)",
+            "REAN ID, Dektari, and prevention system integrations (2021)",
+            "SiDePe System – Development, Training, Maintenance (2021)",
+            "BNN Clinical Management System – Registration, Patient, Pharmaceutical, ERM (2021)"
+        ],
+        "RSUP Dr. Mohammad Hoesin Palembang": [
+            "Procurement of e-KTP Reader",
+            "Online Registration Machine (APM)",
+            "Face recognition attendance system (2021–2022)"
+        ],
+        "Sumedang Transportation Agency": [
+            "OEM Camera installation and traffic control system setup"
+        ],
+        "Lemhannas RI": [
+            "Road Map ICT 2019–2024 Evaluation Document Procurement (2021)",
+            "Development of Information System Strengthening (2021)",
+            "Email Application Maintenance Services (2022)",
+            "IT Masterplan – Architecture, Modeling, Security, etc."
+        ],
+        "Jasa Raharja": [
+            "Consultant Planning for E-Procurement Application (2022)"
+        ]
+    },
+    "contact_person": {
+        "name": "BUDI DWI P.",
+        "phone": "08112263012",
+        "email": "infoadmin@intioptima.com"
+    }
+}

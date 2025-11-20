@@ -1,0 +1,1909 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-06-05 13:57+0700\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: _templates/layout/partials/landing-layout/footer.html:22
+msgid "Sub Halaman"
+msgstr "Sub Page"
+
+#: _templates/layout/partials/landing-layout/footer.html:24
+#: _templates/pages/landing/about2.html:66
+msgid "Sejarah Perusahaan"
+msgstr "Company Story"
+
+#: _templates/layout/partials/landing-layout/footer.html:25
+msgid "Struktur Perusahaan"
+msgstr "Company Structure"
+
+#: _templates/layout/partials/landing-layout/footer.html:27
+#: _templates/pages/landing/giat_perusahaan.html:59
+#: _templates/pages/landing/giat_perusahaan.html:93
+#: _templates/pages/landing/index/partials/_giat_perusahaan.html:44
+#: _templates/pages/landing/index/partials/_giat_perusahaan.html:78
+msgid "Lokasi"
+msgstr "Location"
+
+#: _templates/layout/partials/landing-layout/footer.html:33
+msgid "Halaman Utama"
+msgstr "Main Page"
+
+#: _templates/layout/partials/landing-layout/footer.html:35
+#: _templates/layout/partials/landing-layout/header.html:26
+#: _templates/layout/partials/landing-layout/header.html:83
+msgid "Beranda"
+msgstr "Home"
+
+#: _templates/layout/partials/landing-layout/footer.html:36
+#: _templates/layout/partials/landing-layout/header.html:38
+#: _templates/layout/partials/landing-layout/header.html:95
+#: _templates/pages/landing/katalog.html:6
+#: _templates/pages/landing/katalog.html:16
+msgid "E-Katalog"
+msgstr "E-Katalog"
+
+#: _templates/layout/partials/landing-layout/footer.html:37
+#: _templates/layout/partials/landing-layout/header.html:50
+#: _templates/layout/partials/landing-layout/header.html:107
+#: _templates/pages/landing/about2.html:6
+msgid "Tentang Kami"
+msgstr "About Us"
+
+#: _templates/layout/partials/landing-layout/header.html:32
+#: _templates/layout/partials/landing-layout/header.html:89
+msgid "Produk"
+msgstr "Products"
+
+#: _templates/layout/partials/landing-layout/header.html:44
+#: _templates/layout/partials/landing-layout/header.html:101
+#: _templates/pages/landing/giat_perusahaan.html:6
+#: _templates/pages/landing/giat_perusahaan.html:17
+#: _templates/pages/landing/index/partials/_giat_perusahaan.html:9
+msgid "Giat Perusahaan"
+msgstr "Our Activity"
+
+#: _templates/pages/auth/new-password.html:5
+#: _templates/pages/auth/signup.html:5
+msgid "Signup"
+msgstr ""
+
+#: _templates/pages/auth/reset-password.html:5
+msgid "Forgot password"
+msgstr ""
+
+#: _templates/pages/auth/signin.html:5
+msgid "Login"
+msgstr ""
+
+#: _templates/pages/dashboards/index.html:5
+msgid "Dashboard"
+msgstr ""
+
+#: _templates/pages/landing/about2.html:6
+msgid "Berikut merupakan informasi mengenai perusahaan kami"
+msgstr "Here are the latest updates from our company"
+
+#: _templates/pages/landing/about2.html:65
+msgid "Our Story"
+msgstr ""
+
+#: _templates/pages/landing/about2.html:68
+msgid "atau biasa disebut sebagai"
+msgstr "or better known as"
+
+#: _templates/pages/landing/about2.html:68
+msgid ""
+"eksis dengan tujuan utama untuk memegang teguh kepercayaan dan akan "
+"melayanani kebutuhan Teknologi/Sistem Informasi dari klien,"
+msgstr ""
+"exist with the main purpose to hold up the trust and will serve the needs of "
+"Teknologi/Sistem Informasi from clients,"
+
+#: _templates/pages/landing/about2.html:69
+msgid "Didalam menjalankan usahanya"
+msgstr "On performing their business"
+
+#: _templates/pages/landing/about2.html:69
+msgid ""
+"akan selalu melakukan analisa kebutuhan dari perusahaan pengguna dan "
+"menjelaskan struktur kerja yang paling efektif bagi perusahaan pengguna."
+msgstr ""
+"will always analyze the needs of the user company and explain the most "
+"effective structure for the user company."
+
+#: _templates/pages/landing/about2.html:70
+msgid ""
+"didirikan di Bandung pada tanggal 1 Januari 2017, yang bergerak dalam bidang "
+"penyedia perangkat dan jasa layanan Teknologi/Sistem Informasi,"
+msgstr ""
+"Established in Bandung on January 1st, 2017, which is engaged in the field "
+"of providing devices and services of Teknologi/Sistem Informasi,"
+
+#: _templates/pages/landing/about2.html:71
+msgid "berbadan hukum Perseroan Terbatas, di dalam perkembangannya PT."
+msgstr ""
+"With a legal entity of Limited Liability Company, during its development PT."
+
+#: _templates/pages/landing/about2.html:71
+msgid ""
+"telah menjalin hubungan dengan berbagai pihak dan juga penyedia perangkat "
+"Teknologi/Sistem Informasi untuk menghadirkan layanan terbaik dibidangnya"
+msgstr ""
+"has established relationships with various parties and also providers of "
+"Teknologi/Sistem Informasi devices to provide the best services in its field"
+
+#: _templates/pages/landing/about2.html:123
+msgid "Team Kami"
+msgstr "Our Team"
+
+#: _templates/pages/landing/about2.html:124
+msgid "Orang-orang yang terlibat"
+msgstr "People involved"
+
+#: _templates/pages/landing/about2.html:125
+msgid "Berikut merupakan orang-orang hebat dan bertalenta pada perusahaan kami"
+msgstr "Here are the great and talented people in our company"
+
+#: _templates/pages/landing/about2.html:148
+msgid "Arsip Perusahaan"
+msgstr "Company Archive"
+
+#: _templates/pages/landing/about2.html:149
+msgid "Legalitas Perusahaan"
+msgstr "Company Legalities"
+
+#: _templates/pages/landing/about2.html:150
+msgid "Berikut merupakan legalitas perusahaan seperti"
+msgstr "Here are the legalities of the company such as"
+
+#: _templates/pages/landing/about2.html:150
+#: _templates/pages/landing/about2.html:162
+msgid "Akta Pendirian"
+msgstr "Deed of Establishment"
+
+#: _templates/pages/landing/about2.html:150
+msgid "NIB"
+msgstr ""
+
+#: _templates/pages/landing/about2.html:150
+msgid "NPWP"
+msgstr ""
+
+#: _templates/pages/landing/about2.html:153
+msgid "Butuh informasi lebih lanjut? Klik disini"
+msgstr "Need more information? Click here"
+
+#: _templates/pages/landing/about2.html:163
+#: _templates/pages/landing/about2.html:172
+#: _templates/pages/landing/about2.html:181
+msgid "Lihat detail"
+msgstr "See details"
+
+#: _templates/pages/landing/about2.html:198
+msgid "Loker"
+msgstr "Job Openings"
+
+#: _templates/pages/landing/about2.html:199
+msgid "Lowongan Pekerjaan Yang Tersedia"
+msgstr "Available Job Openings"
+
+#: _templates/pages/landing/about2.html:203
+msgid ""
+"Di perusahaan kami Lowongan Pekerjaan yang tersedia mencakup 3 kategori "
+"pekerjaan, mulai dari"
+msgstr ""
+"In our company, the available job openings include 3 job categories, "
+"starting from"
+
+#: _templates/pages/landing/about2.html:203
+#: _templates/pages/landing/about2.html:266
+msgid "Admin"
+msgstr "Administrator"
+
+#: _templates/pages/landing/about2.html:228
+#: _templates/pages/landing/about2.html:254
+#: _templates/pages/landing/about2.html:280
+msgid "Kompetitif"
+msgstr "Competitive"
+
+#: _templates/pages/landing/about2.html:231
+#: _templates/pages/landing/about2.html:257
+#: _templates/pages/landing/about2.html:283
+msgid "Tutup"
+msgstr "Closed"
+
+#: _templates/pages/landing/about2.html:298
+msgid "Tempat kami bekerja"
+msgstr "Workplace"
+
+#: _templates/pages/landing/about2.html:299
+msgid "Lokasi Kami"
+msgstr "Our Location"
+
+#: _templates/pages/landing/about2.html:301
+msgid "Tempat kami beroperasi atau bekerja untuk memenuhi kebutuhan"
+msgstr "We are located or work to meet needs"
+
+#: _templates/pages/landing/about2.html:302
+msgid "pelanggan kami"
+msgstr "our customers"
+
+#: _templates/pages/landing/about2.html:313
+msgid "Alamat"
+msgstr "Address"
+
+#: _templates/pages/landing/about2.html:318
+msgid "Telepon"
+msgstr "Phone"
+
+#: _templates/pages/landing/about2.html:328
+msgid "Media Sosial"
+msgstr "Social Media"
+
+#: _templates/pages/landing/giat_perusahaan.html:7
+#: _templates/pages/landing/giat_perusahaan.html:18
+#: _templates/pages/landing/index/partials/_giat_perusahaan.html:10
+msgid "Berikut merupakan update terbaru dari perusahaan kami"
+msgstr "Here are the latest updates from our company"
+
+#: _templates/pages/landing/giat_perusahaan.html:16
+#: _templates/pages/landing/index/partials/_giat_perusahaan.html:8
+msgid "Update Terbaru"
+msgstr "Latest Update"
+
+#: _templates/pages/landing/giat_perusahaan.html:53
+#: _templates/pages/landing/giat_perusahaan.html:87
+#: _templates/pages/landing/index/partials/_giat_perusahaan.html:38
+#: _templates/pages/landing/index/partials/_giat_perusahaan.html:72
+msgid "Bersama"
+msgstr "With"
+
+#: _templates/pages/landing/giat_perusahaan.html:56
+#: _templates/pages/landing/giat_perusahaan.html:90
+#: _templates/pages/landing/index/partials/_giat_perusahaan.html:41
+#: _templates/pages/landing/index/partials/_giat_perusahaan.html:75
+msgid "Waktu"
+msgstr "Time"
+
+#: _templates/pages/landing/index/index.html:24
+msgid "Apa Yang Baru Dari Kami"
+msgstr "What's New From Us"
+
+#: _templates/pages/landing/index/index.html:25
+msgid "Berikut merupakan apa yang baru dari perusahaan kami"
+msgstr "Here are the latest updates from our company"
+
+#: _templates/pages/landing/index/index.html:52
+msgid "Layanan Yang Kami Berikan"
+msgstr "Our Services"
+
+#: _templates/pages/landing/index/index.html:61
+msgid "IT Consultation"
+msgstr "IT Consultation"
+
+#: _templates/pages/landing/index/index.html:63
+msgid ""
+"Kami menyediakan layanan untuk konsultasi terkait seputar bidang IT untuk "
+"mengatasi masalah yang ada."
+msgstr ""
+"We provide IT consulting services to help you solve IT-related problems."
+
+#: _templates/pages/landing/index/index.html:72
+msgid "Software Development"
+msgstr "Software Development"
+
+#: _templates/pages/landing/index/index.html:74
+msgid ""
+"Kami menyediakan layanan untuk pengembangan perangkat lunak, seperti "
+"pembuatan aplikasi web dan mobile."
+msgstr ""
+"We provide software development services, such as web and mobile application development."
+
+#: _templates/pages/landing/index/index.html:83
+msgid "Hardware Development"
+msgstr "Hardware Development"
+
+#: _templates/pages/landing/index/index.html:85
+msgid ""
+"Kami menyediakan layanan untuk pengembangan peralatan perangkat keras atau "
+"hardware."
+msgstr "We provide services for the development of hardware equipment."
+
+#: _templates/pages/landing/index/index.html:94
+msgid "Data Scraping"
+msgstr "Data Scraping"
+
+#: _templates/pages/landing/index/index.html:96
+msgid ""
+"Kami menyediakan layanan data scraping untuk meningkatkan profit bisnis anda."
+msgstr ""
+"We provide data scraping services to increase your business profit."
+
+#: _templates/pages/landing/index/index.html:105
+msgid "Integrasi AI"
+msgstr "AI Integration"
+
+#: _templates/pages/landing/index/index.html:107
+msgid ""
+"Kami menyediakan layanan untuk integrasi AI yang canggih terhadap perangkat "
+"lunak untuk meningkatkan profit bisnis anda."
+msgstr ""
+"We provide advanced AI integration services for software to increase your business profit."
+
+#: _templates/pages/landing/index/index.html:126
+msgid "Semua fitur yang anda butuhkan <br><b>Ada</b> disini!"
+msgstr "All the features you need <br>are <b>here</b>!"
+
+#: _templates/pages/landing/index/index.html:127
+msgid ""
+"Kembangkan ide-ide utama secara kredibel dibandingkan area tema strategis "
+"yang bersifat langsung dan sederhana yang didistribusikan untuk kesiapan web "
+"yang berdiri sendiri.."
+msgstr ""
+"Develop your main ideas credibly compared to strategic themes that are directly and simply distributed for web readiness.."
+
+#: _templates/pages/landing/index/index.html:138
+msgid "Good Performance"
+msgstr "Good Performance"
+
+#: _templates/pages/landing/index/index.html:139
+msgid ""
+"Layanan atau produk yang kami berikan selalu memiliki kualitas performa yang "
+"optimal."
+msgstr "The services or products we provide always have optimal performance quality."
+
+#: _templates/pages/landing/index/index.html:149
+msgid "Highly Secure"
+msgstr "Highly Secure"
+
+#: _templates/pages/landing/index/index.html:150
+msgid ""
+"Keamanan yang <b>tidak diragukan</b> lagi, dikarenakan <b>Keamanan</b> salah "
+"satu aspek penting yang kami selalu perhatikan. "
+msgstr ""
+"Security is <b>no longer in question</b>, as <b>security</b> is one of the important aspects that we always pay attention to. "
+
+#: _templates/pages/landing/index/index.html:160
+msgid "Fast Development"
+msgstr "Fast Development"
+
+#: _templates/pages/landing/index/index.html:161
+msgid ""
+"Proses pengembangan yang <b>cepat</b> dan <b>efektif</b> untuk menghasilkan "
+"produk yang <b>siap pakai</b> dalam waktu yang cepat. "
+msgstr ""
+"A <b>fast</b> and <b>effective</b> development process to produce a <b>ready-to-use</b> product in a short time. "
+
+#: _templates/pages/landing/index/index.html:176
+msgid "Mengapa Anda Memilih Kami?"
+msgstr "Why Choose Us?"
+
+#: _templates/pages/landing/index/index.html:177
+msgid ""
+"Pada zaman era maraknya teknologi ini, hampir semua hal disekitar kita sudah "
+"mulai dapat diadaptasikan/digitalisasikan sehingga dapat memudahkan hidup "
+"manusia, mulai dari konstruksi, sistem pendidikan, sistem perkantoran hingga "
+"kesehatan. "
+msgstr ""
+"In this era of rapid technological advancement, nearly everything around us "
+"has begun to be adapted/digitalized to ease human life, from construction, "
+"education systems, office systems to healthcare."
+
+#: _templates/pages/landing/index/index.html:182
+msgid "Kenyamanan Pengguna"
+msgstr "User Comfort"
+
+#: _templates/pages/landing/index/index.html:183
+msgid ""
+"Dengan digitalisasikan suatu kepentingan akan menjadi lebih memudahkan "
+"pekerjaan anda."
+msgstr ""
+"By digitalizing a need, it will make your work easier."
+
+#: _templates/pages/landing/index/index.html:187
+msgid "Kecepatan"
+msgstr "Speed"
+
+#: _templates/pages/landing/index/index.html:188
+msgid ""
+"Waktu yang dibutuhkan untuk menyelesaikan suatu pekerjaan akan menjadi lebih "
+"cepat dari pada sebelumnya. "
+msgstr ""
+"The time it takes to complete a job will be <b>faster</b> than before. "
+
+#: _templates/pages/landing/index/index.html:212
+msgid "Process"
+msgstr "Process"
+
+#: _templates/pages/landing/index/index.html:213
+msgid "Cara Kerja Layanan Kami"
+msgstr "How Our Services Work"
+
+#: _templates/pages/landing/index/index.html:214
+msgid ""
+"Berikut merupakan proses dari alur kerja kami dalam menyajikan suatu produk/"
+"layanan. "
+msgstr ""
+"The following is the process of our workflow in presenting a product/service. "
+
+#: _templates/pages/landing/index/index.html:225
+msgid "Penelitian"
+msgstr "Research"
+
+#: _templates/pages/landing/index/index.html:226
+msgid ""
+"Kami melakukan penelitian terlebih dahulu mengenai apa saja yang dibutuhkan "
+"untuk proses desain suatu produk selanjutnya."
+msgstr ""
+"We conduct <b>thorough research</b> first to determine what is needed for the design process of a subsequent product."
+
+#: _templates/pages/landing/index/index.html:235
+msgid "Desain"
+msgstr "Designing"
+
+#: _templates/pages/landing/index/index.html:236
+msgid ""
+"Pada tahap ini kami akan memulai mendesain suatu rancangan yang akan dipakai "
+"dalam proses pengembangan."
+msgstr ""
+"At this stage, we will start designing a design that will be used in the development process."
+
+#: _templates/pages/landing/index/index.html:245
+msgid "Pengembangan"
+msgstr "Development"
+
+#: _templates/pages/landing/index/index.html:246
+msgid ""
+"Proses pengembangan dilakukan sesuai dengan data-data yang sudah kami "
+"dapatkan dan mengacu kepada rancangan yang sudah kami desain sebelumnya."
+msgstr ""
+"The development process is based on the data we have obtained and refers to the design we have designed before."
+
+#: _templates/pages/landing/index/index.html:255
+msgid "Testing"
+msgstr "Testing"
+
+#: _templates/pages/landing/index/index.html:256
+msgid ""
+"Pada tahap terakhir kami akan melakukan proses uji pengembangan agar produk "
+"yang dibuat dapat sesuai dengan standard kami."
+msgstr ""
+"In the final stage, we will conduct a <b>thorough testing</b> process to ensure that the product we build meets our standards."
+
+#: _templates/pages/landing/index/index.html:278
+msgid "Let's Try!"
+msgstr "Let's Try!"
+
+#: _templates/pages/landing/index/index.html:279
+msgid "Konsultasikan Permasalahan Anda"
+msgstr "Consult Your Problem"
+
+#: _templates/pages/landing/index/index.html:280
+msgid ""
+"Konsultasikan permasalahan anda di bidang digitalasi secara gratis kepada "
+"kami saat ini juga!"
+msgstr ""
+"Consult your problems in the digitalization field with us for free right "
+"now!"
+
+#: _templates/pages/landing/index/index.html:285
+msgid "Hubungi Kami"
+msgstr "Contact Us"
+
+#: _templates/pages/landing/index/index.html:290
+msgid "Konsultasi Gratis"
+msgstr "<b>Free</b> Consultation"
+
+#: _templates/pages/landing/index/index.html:293
+msgid "Fleksibel"
+msgstr "<b>Flexible</b>"
+
+#: _templates/pages/landing/index/partials/_hero.html:26
+msgid "Artificial Intelligence pada Pelayanan Publik"
+msgstr "Artificial Intelligence in Public Services"
+
+#: _templates/pages/landing/index/partials/_hero.html:28
+msgid ""
+"Kecerdasan Buatan (Artificial Intelligence atau AI) telah menjadi elemen "
+"kunci dalam transformasi layanan publik di seluruh dunia."
+msgstr ""
+"Artificial Intelligence has become a key element in the transformation of "
+"public services around the world."
+
+#: _templates/pages/landing/index/partials/_hero.html:30
+msgid ""
+"telah diadopsi dalam sektor layanan publik, termasuk analisis data cerdas,"
+msgstr ""
+"has been adopted in the public service sector, including smart data analysis,"
+
+#: _templates/pages/landing/index/partials/_hero.html:32
+msgid "pengolahan bahasa alami, dan sistem rekomendasi."
+msgstr "natural language processing, and recommendation systems."
+
+#: _templates/pages/landing/index/partials/_hero.html:33
+msgid "Implementasi"
+msgstr "Implementation"
+
+#: _templates/pages/landing/index/partials/_hero.html:35
+msgid ""
+"dalam layanan publik membantu peningkatan kecepatan respon, pengambilan "
+"keputusan yang lebih akurat, dan penghematan anggaran."
+msgstr ""
+"in public services helps improve response speed, make more accurate "
+"decisions, and save costs."
+
+#: _templates/pages/landing/index/partials/_hero.html:39
+msgid "Lihat produk kami"
+msgstr "See our products"
+
+#: _templates/pages/landing/katalog.html:6
+#: _templates/pages/landing/katalog.html:17
+#, fuzzy
+#| msgid "Berikut merupakan update terbaru dari perusahaan kami"
+msgid "Berikut merupakan beberapa data katalog dari perusahaan kami."
+msgstr "Here are the latest updates from our company"
+
+#: _templates/pages/landing/katalog.html:15
+#, fuzzy
+#| msgid "Daftar Pekerjaan"
+msgid "Daftar Data"
+msgstr "List of Tasks"
+
+#: _templates/pages/landing/katalog.html:55
+#: _templates/pages/landing/katalog.html:75
+msgid "Pelajari lebih lanjut"
+msgstr "Look for it"
+
+#: _templates/pages/landing/portfolio.html:6
+msgid "Produk dan Jasa"
+msgstr "Product and Services"
+
+#: _templates/pages/landing/portfolio.html:7
+msgid "Berikut merupakan beberapa data produk dan jasa yang telah kami buat."
+msgstr "Here are the latest updates from our company"
+
+#: _templates/pages/landing/portfolio.html:53
+#: _templates/pages/landing/portfolio.html:140
+#: _templates/pages/landing/portfolio.html:269
+#: _templates/pages/landing/portfolio.html:341
+#: _templates/pages/landing/portfolio.html:410
+#: _templates/pages/landing/portfolio.html:524
+#: _templates/pages/landing/portfolio.html:589
+#: _templates/pages/landing/portfolio.html:655
+#: _templates/pages/landing/portfolio.html:721
+#: _templates/pages/landing/portfolio.html:790
+#: _templates/pages/landing/portfolio.html:890
+#: _templates/pages/landing/portfolio.html:975
+msgid "Detail Pekerjaan"
+msgstr "Detail Tasks"
+
+#: _templates/pages/landing/portfolio.html:56
+#: _templates/pages/landing/portfolio.html:143
+#: _templates/pages/landing/portfolio.html:272
+#: _templates/pages/landing/portfolio.html:344
+#: _templates/pages/landing/portfolio.html:413
+#: _templates/pages/landing/portfolio.html:527
+#: _templates/pages/landing/portfolio.html:592
+#: _templates/pages/landing/portfolio.html:658
+#: _templates/pages/landing/portfolio.html:724
+#: _templates/pages/landing/portfolio.html:793
+#: _templates/pages/landing/portfolio.html:893
+#: _templates/pages/landing/portfolio.html:978
+msgid ""
+"Berikut merupakan daftar pekerjaan yang sudah kami kirimkan kepada klien "
+msgstr "Here are list of tasks that have been sent to clients "
+
+#: _templates/pages/landing/portfolio.html:56
+#: _templates/pages/landing/portfolio.html:143
+#: _templates/pages/landing/portfolio.html:413
+#: _templates/pages/landing/portfolio.html:527
+#: _templates/pages/landing/portfolio.html:592
+#: _templates/pages/landing/portfolio.html:658
+#: _templates/pages/landing/portfolio.html:793
+#: _templates/pages/landing/portfolio.html:893
+#: _templates/pages/landing/portfolio.html:978
+msgid "dengan jumlah keseluruhan total yakni"
+msgstr "with a total number of tasks in total,"
+
+#: _templates/pages/landing/portfolio.html:56
+#: _templates/pages/landing/portfolio.html:143
+#: _templates/pages/landing/portfolio.html:273
+#: _templates/pages/landing/portfolio.html:345
+#: _templates/pages/landing/portfolio.html:413
+#: _templates/pages/landing/portfolio.html:527
+#: _templates/pages/landing/portfolio.html:592
+#: _templates/pages/landing/portfolio.html:658
+#: _templates/pages/landing/portfolio.html:725
+#: _templates/pages/landing/portfolio.html:793
+#: _templates/pages/landing/portfolio.html:893
+#: _templates/pages/landing/portfolio.html:978
+msgid "pekerjaan"
+msgstr "task"
+
+#: _templates/pages/landing/portfolio.html:63
+#: _templates/pages/landing/portfolio.html:150
+#: _templates/pages/landing/portfolio.html:280
+#: _templates/pages/landing/portfolio.html:353
+#: _templates/pages/landing/portfolio.html:421
+#: _templates/pages/landing/portfolio.html:535
+#: _templates/pages/landing/portfolio.html:600
+#: _templates/pages/landing/portfolio.html:666
+#: _templates/pages/landing/portfolio.html:734
+#: _templates/pages/landing/portfolio.html:801
+#: _templates/pages/landing/portfolio.html:901
+#: _templates/pages/landing/portfolio.html:986
+msgid "Lihat Daftar Pekerjaan"
+msgstr "Look for it"
+
+#: _templates/pages/landing/portfolio.html:75
+#: _templates/pages/landing/portfolio.html:89
+#: _templates/pages/landing/portfolio.html:162
+#: _templates/pages/landing/portfolio.html:178
+#: _templates/pages/landing/portfolio.html:292
+#: _templates/pages/landing/portfolio.html:365
+#: _templates/pages/landing/portfolio.html:433
+#: _templates/pages/landing/portfolio.html:449
+#: _templates/pages/landing/portfolio.html:547
+#: _templates/pages/landing/portfolio.html:559
+#: _templates/pages/landing/portfolio.html:612
+#: _templates/pages/landing/portfolio.html:625
+#: _templates/pages/landing/portfolio.html:678
+#: _templates/pages/landing/portfolio.html:691
+#: _templates/pages/landing/portfolio.html:747
+#: _templates/pages/landing/portfolio.html:760
+#: _templates/pages/landing/portfolio.html:814
+#: _templates/pages/landing/portfolio.html:829
+#: _templates/pages/landing/portfolio.html:913
+#: _templates/pages/landing/portfolio.html:926
+#: _templates/pages/landing/portfolio.html:998
+#: _templates/pages/landing/portfolio.html:1011
+msgid "Daftar Pekerjaan"
+msgstr "List of Tasks"
+
+#: _templates/pages/landing/portfolio.html:82
+#: _templates/pages/landing/portfolio.html:169
+#: _templates/pages/landing/portfolio.html:300
+#: _templates/pages/landing/portfolio.html:373
+#: _templates/pages/landing/portfolio.html:440
+#: _templates/pages/landing/portfolio.html:554
+#: _templates/pages/landing/portfolio.html:619
+#: _templates/pages/landing/portfolio.html:685
+#: _templates/pages/landing/portfolio.html:754
+#: _templates/pages/landing/portfolio.html:821
+#: _templates/pages/landing/portfolio.html:920
+#: _templates/pages/landing/portfolio.html:1005
+msgid "Pilih Tahun"
+msgstr "Choose Year"
+
+#: _templates/pages/landing/portfolio.html:84
+#: _templates/pages/landing/portfolio.html:171
+#: _templates/pages/landing/portfolio.html:442
+#: _templates/pages/landing/portfolio.html:823
+msgid "Semua Tahun"
+msgstr "All Years"
+
+#: _templates/pages/landing/public_service.html:10
+msgid "Layanan Publik"
+msgstr "Public Service"
+
+#: env/lib/python3.10/site-packages/django/contrib/messages/apps.py:15
+msgid "Messages"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/contrib/sitemaps/apps.py:8
+msgid "Site Maps"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/contrib/staticfiles/apps.py:9
+msgid "Static Files"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/contrib/syndication/apps.py:7
+msgid "Syndication"
+msgstr ""
+
+#. Translators: String used to replace omitted page numbers in elided page
+#. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
+#: env/lib/python3.10/site-packages/django/core/paginator.py:30
+msgid "…"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/paginator.py:50
+msgid "That page number is not an integer"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/paginator.py:52
+msgid "That page number is less than 1"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/paginator.py:54
+msgid "That page contains no results"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:22
+msgid "Enter a valid value."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:104
+#: env/lib/python3.10/site-packages/django/forms/fields.py:749
+msgid "Enter a valid URL."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:164
+msgid "Enter a valid integer."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:175
+msgid "Enter a valid email address."
+msgstr ""
+
+#. Translators: "letters" means latin letters: a-z and A-Z.
+#: env/lib/python3.10/site-packages/django/core/validators.py:256
+msgid ""
+"Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:264
+msgid ""
+"Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
+"hyphens."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:276
+#: env/lib/python3.10/site-packages/django/core/validators.py:284
+#: env/lib/python3.10/site-packages/django/core/validators.py:313
+msgid "Enter a valid IPv4 address."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:293
+#: env/lib/python3.10/site-packages/django/core/validators.py:314
+msgid "Enter a valid IPv6 address."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:305
+#: env/lib/python3.10/site-packages/django/core/validators.py:312
+msgid "Enter a valid IPv4 or IPv6 address."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:348
+msgid "Enter only digits separated by commas."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:354
+#, python-format
+msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:389
+#, python-format
+msgid "Ensure this value is less than or equal to %(limit_value)s."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:398
+#, python-format
+msgid "Ensure this value is greater than or equal to %(limit_value)s."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:407
+#, python-format
+msgid "Ensure this value is a multiple of step size %(limit_value)s."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:417
+#, python-format
+msgid ""
+"Ensure this value has at least %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at least %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:435
+#, python-format
+msgid ""
+"Ensure this value has at most %(limit_value)d character (it has "
+"%(show_value)d)."
+msgid_plural ""
+"Ensure this value has at most %(limit_value)d characters (it has "
+"%(show_value)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:458
+#: env/lib/python3.10/site-packages/django/forms/fields.py:347
+#: env/lib/python3.10/site-packages/django/forms/fields.py:386
+msgid "Enter a number."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:460
+#, python-format
+msgid "Ensure that there are no more than %(max)s digit in total."
+msgid_plural "Ensure that there are no more than %(max)s digits in total."
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:465
+#, python-format
+msgid "Ensure that there are no more than %(max)s decimal place."
+msgid_plural "Ensure that there are no more than %(max)s decimal places."
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:470
+#, python-format
+msgid ""
+"Ensure that there are no more than %(max)s digit before the decimal point."
+msgid_plural ""
+"Ensure that there are no more than %(max)s digits before the decimal point."
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:541
+#, python-format
+msgid ""
+"File extension “%(extension)s” is not allowed. Allowed extensions are: "
+"%(allowed_extensions)s."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/core/validators.py:602
+msgid "Null characters are not allowed."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/base.py:1423
+#: env/lib/python3.10/site-packages/django/forms/models.py:893
+msgid "and"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/base.py:1425
+#, python-format
+msgid "%(model_name)s with this %(field_labels)s already exists."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/constraints.py:17
+#, python-format
+msgid "Constraint “%(name)s” is violated."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:128
+#, python-format
+msgid "Value %(value)r is not a valid choice."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:129
+msgid "This field cannot be null."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:130
+msgid "This field cannot be blank."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:131
+#, python-format
+msgid "%(model_name)s with this %(field_label)s already exists."
+msgstr ""
+
+#. Translators: The 'lookup_type' is one of 'date', 'year' or
+#. 'month'. Eg: "Title must be unique for pub_date year"
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:135
+#, python-format
+msgid ""
+"%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:173
+#, python-format
+msgid "Field of type: %(field_type)s"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1094
+#, python-format
+msgid "“%(value)s” value must be either True or False."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1095
+#, python-format
+msgid "“%(value)s” value must be either True, False, or None."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1097
+msgid "Boolean (Either True or False)"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1147
+#, python-format
+msgid "String (up to %(max_length)s)"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1149
+msgid "String (unlimited)"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1253
+msgid "Comma-separated integers"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1354
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
+"format."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1358
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1493
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
+"date."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1362
+msgid "Date (without time)"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1489
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD HH:MM[:ss[."
+"uuuuuu]][TZ] format."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1497
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
+"[TZ]) but it is an invalid date/time."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1502
+msgid "Date (with time)"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1626
+#, python-format
+msgid "“%(value)s” value must be a decimal number."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1628
+msgid "Decimal number"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1789
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in [DD] [[HH:]MM:]ss[."
+"uuuuuu] format."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1793
+msgid "Duration"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1845
+msgid "Email address"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1870
+msgid "File path"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1948
+#, python-format
+msgid "“%(value)s” value must be a float."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1950
+msgid "Floating point number"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1990
+#, python-format
+msgid "“%(value)s” value must be an integer."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:1992
+msgid "Integer"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2088
+msgid "Big (8 byte) integer"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2105
+msgid "Small integer"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2113
+msgid "IPv4 address"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2144
+msgid "IP address"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2237
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2238
+#, python-format
+msgid "“%(value)s” value must be either None, True or False."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2240
+msgid "Boolean (Either True, False or None)"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2291
+msgid "Positive big integer"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2306
+msgid "Positive integer"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2321
+msgid "Positive small integer"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2337
+#, python-format
+msgid "Slug (up to %(max_length)s)"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2373
+msgid "Text"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2448
+#, python-format
+msgid ""
+"“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
+"format."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2452
+#, python-format
+msgid ""
+"“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
+"invalid time."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2456
+msgid "Time"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2564
+msgid "URL"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2588
+msgid "Raw binary data"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2653
+#, python-format
+msgid "“%(value)s” is not a valid UUID."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/__init__.py:2655
+msgid "Universally unique identifier"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/files.py:232
+msgid "File"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/files.py:393
+msgid "Image"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/json.py:26
+msgid "A JSON object"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/json.py:28
+msgid "Value must be valid JSON."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/related.py:919
+#, python-format
+msgid "%(model)s instance with %(field)s %(value)r does not exist."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/related.py:921
+msgid "Foreign Key (type determined by related field)"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/related.py:1212
+msgid "One-to-one relationship"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/related.py:1269
+#, python-format
+msgid "%(from)s-%(to)s relationship"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/related.py:1271
+#, python-format
+msgid "%(from)s-%(to)s relationships"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/db/models/fields/related.py:1319
+msgid "Many-to-many relationship"
+msgstr ""
+
+#. Translators: If found as last label character, these punctuation
+#. characters will prevent the default label_suffix to be appended to the label
+#: env/lib/python3.10/site-packages/django/forms/boundfield.py:184
+msgid ":?.!"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:91
+msgid "This field is required."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:298
+msgid "Enter a whole number."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:467
+#: env/lib/python3.10/site-packages/django/forms/fields.py:1238
+msgid "Enter a valid date."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:490
+#: env/lib/python3.10/site-packages/django/forms/fields.py:1239
+msgid "Enter a valid time."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:517
+msgid "Enter a valid date/time."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:551
+msgid "Enter a valid duration."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:552
+#, python-brace-format
+msgid "The number of days must be between {min_days} and {max_days}."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:618
+msgid "No file was submitted. Check the encoding type on the form."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:619
+msgid "No file was submitted."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:620
+msgid "The submitted file is empty."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:622
+#, python-format
+msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
+msgid_plural ""
+"Ensure this filename has at most %(max)d characters (it has %(length)d)."
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:627
+msgid "Please either submit a file or check the clear checkbox, not both."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:691
+msgid ""
+"Upload a valid image. The file you uploaded was either not an image or a "
+"corrupted image."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:854
+#: env/lib/python3.10/site-packages/django/forms/fields.py:946
+#: env/lib/python3.10/site-packages/django/forms/models.py:1566
+#, python-format
+msgid "Select a valid choice. %(value)s is not one of the available choices."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:948
+#: env/lib/python3.10/site-packages/django/forms/fields.py:1067
+#: env/lib/python3.10/site-packages/django/forms/models.py:1564
+msgid "Enter a list of values."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:1068
+msgid "Enter a complete value."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:1307
+msgid "Enter a valid UUID."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/fields.py:1337
+msgid "Enter a valid JSON."
+msgstr ""
+
+#. Translators: This is the default suffix added to form field labels
+#: env/lib/python3.10/site-packages/django/forms/forms.py:98
+msgid ":"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/forms.py:244
+#: env/lib/python3.10/site-packages/django/forms/forms.py:328
+#, python-format
+msgid "(Hidden field %(name)s) %(error)s"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/formsets.py:63
+#, python-format
+msgid ""
+"ManagementForm data is missing or has been tampered with. Missing fields: "
+"%(field_names)s. You may need to file a bug report if the issue persists."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/formsets.py:67
+#, python-format
+msgid "Please submit at most %(num)d form."
+msgid_plural "Please submit at most %(num)d forms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/forms/formsets.py:72
+#, python-format
+msgid "Please submit at least %(num)d form."
+msgid_plural "Please submit at least %(num)d forms."
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/forms/formsets.py:484
+#: env/lib/python3.10/site-packages/django/forms/formsets.py:491
+msgid "Order"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/formsets.py:499
+msgid "Delete"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/models.py:886
+#, python-format
+msgid "Please correct the duplicate data for %(field)s."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/models.py:891
+#, python-format
+msgid "Please correct the duplicate data for %(field)s, which must be unique."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/models.py:898
+#, python-format
+msgid ""
+"Please correct the duplicate data for %(field_name)s which must be unique "
+"for the %(lookup)s in %(date_field)s."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/models.py:907
+msgid "Please correct the duplicate values below."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/models.py:1338
+msgid "The inline value did not match the parent instance."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/models.py:1429
+msgid "Select a valid choice. That choice is not one of the available choices."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/models.py:1568
+#, python-format
+msgid "“%(pk)s” is not a valid value."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/utils.py:226
+#, python-format
+msgid ""
+"%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
+"may be ambiguous or it may not exist."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/widgets.py:463
+msgid "Clear"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/widgets.py:464
+msgid "Currently"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/widgets.py:465
+msgid "Change"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/widgets.py:794
+msgid "Unknown"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/widgets.py:795
+msgid "Yes"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/forms/widgets.py:796
+msgid "No"
+msgstr ""
+
+#. Translators: Please do not add spaces around commas.
+#: env/lib/python3.10/site-packages/django/template/defaultfilters.py:861
+msgid "yes,no,maybe"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/template/defaultfilters.py:891
+#: env/lib/python3.10/site-packages/django/template/defaultfilters.py:908
+#, python-format
+msgid "%(size)d byte"
+msgid_plural "%(size)d bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/template/defaultfilters.py:910
+#, python-format
+msgid "%s KB"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/template/defaultfilters.py:912
+#, python-format
+msgid "%s MB"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/template/defaultfilters.py:914
+#, python-format
+msgid "%s GB"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/template/defaultfilters.py:916
+#, python-format
+msgid "%s TB"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/template/defaultfilters.py:918
+#, python-format
+msgid "%s PB"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dateformat.py:73
+msgid "p.m."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dateformat.py:74
+msgid "a.m."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dateformat.py:79
+msgid "PM"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dateformat.py:80
+msgid "AM"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dateformat.py:152
+msgid "midnight"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dateformat.py:154
+msgid "noon"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:7
+msgid "Monday"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:8
+msgid "Tuesday"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:9
+msgid "Wednesday"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:10
+msgid "Thursday"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:11
+msgid "Friday"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:12
+msgid "Saturday"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:13
+msgid "Sunday"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:16
+msgid "Mon"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:17
+msgid "Tue"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:18
+msgid "Wed"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:19
+msgid "Thu"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:20
+msgid "Fri"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:21
+msgid "Sat"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:22
+msgid "Sun"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:25
+msgid "January"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:26
+msgid "February"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:27
+msgid "March"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:28
+msgid "April"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:29
+msgid "May"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:30
+msgid "June"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:31
+msgid "July"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:32
+msgid "August"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:33
+msgid "September"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:34
+msgid "October"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:35
+msgid "November"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:36
+msgid "December"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:39
+msgid "jan"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:40
+msgid "feb"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:41
+msgid "mar"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:42
+msgid "apr"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:43
+msgid "may"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:44
+msgid "jun"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:45
+msgid "jul"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:46
+msgid "aug"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:47
+msgid "sep"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:48
+msgid "oct"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:49
+msgid "nov"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:50
+msgid "dec"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:53
+msgctxt "abbrev. month"
+msgid "Jan."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:54
+msgctxt "abbrev. month"
+msgid "Feb."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:55
+msgctxt "abbrev. month"
+msgid "March"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:56
+msgctxt "abbrev. month"
+msgid "April"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:57
+msgctxt "abbrev. month"
+msgid "May"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:58
+msgctxt "abbrev. month"
+msgid "June"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:59
+msgctxt "abbrev. month"
+msgid "July"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:60
+msgctxt "abbrev. month"
+msgid "Aug."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:61
+msgctxt "abbrev. month"
+msgid "Sept."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:62
+msgctxt "abbrev. month"
+msgid "Oct."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:63
+msgctxt "abbrev. month"
+msgid "Nov."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:64
+msgctxt "abbrev. month"
+msgid "Dec."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:67
+msgctxt "alt. month"
+msgid "January"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:68
+msgctxt "alt. month"
+msgid "February"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:69
+msgctxt "alt. month"
+msgid "March"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:70
+msgctxt "alt. month"
+msgid "April"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:71
+msgctxt "alt. month"
+msgid "May"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:72
+msgctxt "alt. month"
+msgid "June"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:73
+msgctxt "alt. month"
+msgid "July"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:74
+msgctxt "alt. month"
+msgid "August"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:75
+msgctxt "alt. month"
+msgid "September"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:76
+msgctxt "alt. month"
+msgid "October"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:77
+msgctxt "alt. month"
+msgid "November"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/dates.py:78
+msgctxt "alt. month"
+msgid "December"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/ipv6.py:8
+msgid "This is not a valid IPv6 address."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/text.py:78
+#, python-format
+msgctxt "String to return when truncating text"
+msgid "%(truncated_text)s…"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/text.py:254
+msgid "or"
+msgstr ""
+
+#. Translators: This string is used as a separator between list elements
+#: env/lib/python3.10/site-packages/django/utils/text.py:273
+#: env/lib/python3.10/site-packages/django/utils/timesince.py:135
+msgid ", "
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/utils/timesince.py:8
+#, python-format
+msgid "%(num)d year"
+msgid_plural "%(num)d years"
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/utils/timesince.py:9
+#, python-format
+msgid "%(num)d month"
+msgid_plural "%(num)d months"
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/utils/timesince.py:10
+#, python-format
+msgid "%(num)d week"
+msgid_plural "%(num)d weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/utils/timesince.py:11
+#, python-format
+msgid "%(num)d day"
+msgid_plural "%(num)d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/utils/timesince.py:12
+#, python-format
+msgid "%(num)d hour"
+msgid_plural "%(num)d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/utils/timesince.py:13
+#, python-format
+msgid "%(num)d minute"
+msgid_plural "%(num)d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: env/lib/python3.10/site-packages/django/views/csrf.py:111
+msgid "Forbidden"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/csrf.py:112
+msgid "CSRF verification failed. Request aborted."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/csrf.py:116
+msgid ""
+"You are seeing this message because this HTTPS site requires a “Referer "
+"header” to be sent by your web browser, but none was sent. This header is "
+"required for security reasons, to ensure that your browser is not being "
+"hijacked by third parties."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/csrf.py:122
+msgid ""
+"If you have configured your browser to disable “Referer” headers, please re-"
+"enable them, at least for this site, or for HTTPS connections, or for “same-"
+"origin” requests."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/csrf.py:127
+msgid ""
+"If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
+"including the “Referrer-Policy: no-referrer” header, please remove them. The "
+"CSRF protection requires the “Referer” header to do strict referer checking. "
+"If you’re concerned about privacy, use alternatives like <a "
+"rel=\"noreferrer\" …> for links to third-party sites."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/csrf.py:136
+msgid ""
+"You are seeing this message because this site requires a CSRF cookie when "
+"submitting forms. This cookie is required for security reasons, to ensure "
+"that your browser is not being hijacked by third parties."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/csrf.py:142
+msgid ""
+"If you have configured your browser to disable cookies, please re-enable "
+"them, at least for this site, or for “same-origin” requests."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/csrf.py:148
+msgid "More information is available with DEBUG=True."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/generic/dates.py:44
+msgid "No year specified"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/generic/dates.py:64
+#: env/lib/python3.10/site-packages/django/views/generic/dates.py:115
+#: env/lib/python3.10/site-packages/django/views/generic/dates.py:214
+msgid "Date out of range"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/generic/dates.py:94
+msgid "No month specified"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/generic/dates.py:147
+msgid "No day specified"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/generic/dates.py:194
+msgid "No week specified"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/generic/dates.py:349
+#: env/lib/python3.10/site-packages/django/views/generic/dates.py:380
+#, python-format
+msgid "No %(verbose_name_plural)s available"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/generic/dates.py:652
+#, python-format
+msgid ""
+"Future %(verbose_name_plural)s not available because %(class_name)s."
+"allow_future is False."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/generic/dates.py:692
+#, python-format
+msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/generic/detail.py:56
+#, python-format
+msgid "No %(verbose_name)s found matching the query"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/generic/list.py:70
+msgid "Page is not “last”, nor can it be converted to an int."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/generic/list.py:77
+#, python-format
+msgid "Invalid page (%(page_number)s): %(message)s"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/generic/list.py:169
+#, python-format
+msgid "Empty list and “%(class_name)s.allow_empty” is False."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/static.py:38
+msgid "Directory indexes are not allowed here."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/static.py:40
+#, python-format
+msgid "“%(path)s” does not exist"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/static.py:79
+#, python-format
+msgid "Index of %(directory)s"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/templates/default_urlconf.html:7
+#: env/lib/python3.10/site-packages/django/views/templates/default_urlconf.html:220
+msgid "The install worked successfully! Congratulations!"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/templates/default_urlconf.html:206
+#, python-format
+msgid ""
+"View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
+"target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/templates/default_urlconf.html:221
+#, python-format
+msgid ""
+"You are seeing this page because <a href=\"https://docs.djangoproject.com/en/"
+"%(version)s/ref/settings/#debug\" target=\"_blank\" "
+"rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not "
+"configured any URLs."
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/templates/default_urlconf.html:229
+msgid "Django Documentation"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/templates/default_urlconf.html:230
+msgid "Topics, references, &amp; how-to’s"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/templates/default_urlconf.html:238
+msgid "Tutorial: A Polling App"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/templates/default_urlconf.html:239
+msgid "Get started with Django"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/templates/default_urlconf.html:247
+msgid "Django Community"
+msgstr ""
+
+#: env/lib/python3.10/site-packages/django/views/templates/default_urlconf.html:248
+msgid "Connect, get help, or contribute"
+msgstr ""

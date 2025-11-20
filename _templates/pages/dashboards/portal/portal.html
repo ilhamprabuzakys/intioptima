@@ -1,0 +1,453 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block header %}
+<div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+    <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
+
+        <div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
+            <h1 class="page-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">{{ title }}
+            </h1>
+            <ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+                <li class="breadcrumb-item text-muted">
+                    <a href="/" class="text-muted text-hover-primary">Dashboard</a>
+                </li>
+                <li class="breadcrumb-item">
+                    <span class="bullet bg-gray-400 w-5px h-2px"></span>
+                </li>
+                <li class="breadcrumb-item text-muted">{{ title }}</li>
+            </ul>
+        </div>
+        <div class="d-flex align-items-center gap-2 gap-lg-3">
+        </div>
+    </div>
+</div>
+{% endblock header %}
+
+{% block content %}
+<div class="accordion mt-3" id="accordionExample">
+    <div class="accordion-item card-bordered shadow-sm">
+        <h2 class="accordion-header" id="headingOne">
+            <button class="accordion-button fs-4 fw-semibold text-dark" type="button" data-bs-toggle="collapse"
+                data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                Tambah Data
+            </button>
+        </h2>
+        <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="headingOne"
+            data-bs-parent="#accordionExample">
+            <div class="accordion-body">
+                <form action="" @submit.prevent="handleSubmit">
+                    <div class="card-body">
+                        <div class="mt-0">
+                            <label class="form-label required" for="judul">Judul</label>
+                            <input type="text" class="form-control" id="judul" v-model="form.judul"
+                                placeholder="Judul konten" required>
+                        </div>
+
+                        <div class="mt-8">
+                            <label class="form-label" for="konten">Deskripsi</label>
+                            <textarea class="form-control" id="konten" rows="3" v-model="form.konten"
+                                placeholder="Masukkan deskripsi konten"></textarea>
+                        </div>
+
+                        <div class="my-8">
+                            <label class="form-label" for="gambar">Gambar</label>
+                            <div class="input-group">
+                                <input type="file" class="form-control" id="gambar" @change="handleFileChange"
+                                    accept="image/*">
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <label class="form-label required" for="tipe">Tipe</label>
+                            <select id="tipe" class="form-select" v-model="form.tipe">
+                                <option value="">-- Pilih Tipe --</option>
+                                <option value="text">Text</option>
+                                <option value="picture">Picture</option>
+                            </select>
+                        </div>
+
+                        <div class="mt-8">
+                            <label class="form-label required" for="waktu">Waktu</label>
+                            <input type="date" class="form-control" id="waktu" v-model="form.date"
+                                placeholder="Waktu" required>
+                        </div>
+
+                        <div class="mt-8">
+                            <label class="form-label" for="bersama">Bersama</label>
+                            <input type="text" class="form-control" id="bersama" v-model="form.accompany"
+                                placeholder="Bersama siapa">
+                        </div>
+
+                        <div class="mt-8">
+                            <label class="form-label" for="lokasi">Lokasi</label>
+                            <textarea class="form-control" id="lokasi" rows="3" v-model="form.location"
+                                placeholder="Lokasi"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="card-footer d-flex justify-content-end gap-3 pt-4">
+                        <button type="button" class="btn btn-secondary" @click="resetForm">
+                            <i class="fas fa-xmark me-2"></i>
+                            Batal
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-arrow-right me-2"></i>
+                            Tambah Data
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- List data -->
+<section class="mt-3">
+    <div class="card shadow-sm card-bordered">
+        <div class="card-header card-header-stretch">
+            <h5 class="card-title fw-bold">Daftar Data</h5>
+        </div>
+        <div class="card-body">
+            <table class="table align-middle dataTable table-bordered" id="tablePortal">
+                <thead>
+                    <tr class="bg-light text-dark">
+                        <th class="text-center">No</th>
+                        <th>Gambar</th>
+                        <th>Judul</th>
+                        <th>Deskripsi</th>
+                        <th>Dibuat</th>
+                        <th class="text-center">Aksi</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Modal edit data -->
+<div class="modal fade" id="modal-edit" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Portal</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-edit-pengajuan" onsubmit="updateData(event)">
+                    <input type="hidden" name="id" id="edit-id" />
+
+                    <div class="mt-0">
+                        <label class="form-label required" for="judul">Judul</label>
+                        <input type="text" class="form-control" id="judul" placeholder="Judul portal" required>
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label" for="konten">Deskripsi</label>
+                        <textarea class="form-control" id="konten" rows="3"
+                            placeholder="Masukkan deskripsi portal"></textarea>
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label" for="gambar">Gambar</label>
+                        <span class="text-muted d-block mb-2">Kosongkan saja jika tidak ingin mengganti gambar</span>
+                        <div class="input-group">
+                            <input type="file" class="form-control" id="gambar" accept="image/*">
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label required" for="tipe">Tipe</label>
+                        <select id="tipe" class="form-select" required>
+                            <option value="">-- Pilih Tipe --</option>
+                            <option value="text">Text</option>
+                            <option value="picture">Picture</option>
+                        </select>
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label required" for="waktu">Waktu</label>
+                        <input type="text" class="form-control" id="waktu" placeholder="Waktu" required>
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label" for="bersama">Bersama</label>
+                        <input type="text" class="form-control" id="bersama" placeholder="Bersama siapa">
+                    </div>
+
+                    <div class="mt-8">
+                        <label class="form-label" for="lokasi">Lokasi</label>
+                        <textarea class="form-control" id="lokasi" rows="3" placeholder="Lokasi"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-xmark me-2"></i>
+                    Tutup
+                </button>
+                <button type="submit" class="btn btn-primary" form="form-edit-pengajuan">
+                    <i class="fas fa-save me-2"></i>
+                    Simpan
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}
+
+{% block customJs %}
+<script>
+    const updateData = async (e) => {
+        e.preventDefault();
+
+        showSwalLoading();
+
+        const id = $('#modal-edit #edit-id').val();
+        const judul = $('#modal-edit #judul').val();
+        const konten = $('#modal-edit #konten').val();
+        const tipe = $('#modal-edit #tipe').val();
+        const gambar = $('#modal-edit #gambar')[0].files[0];
+        const waktu = $('#modal-edit #waktu').val();
+        const bersama = $('#modal-edit #bersama').val();
+        const lokasi = $('#modal-edit #lokasi').val();
+
+        const payload = new FormData();
+        payload.append('judul', judul);
+        payload.append('konten', konten);
+        payload.append('tipe', tipe);
+        payload.append('time', waktu);
+        payload.append('bersama', bersama);
+        payload.append('location', lokasi);
+
+        if (gambar) {
+            payload.append('gambar', gambar);
+        }
+
+        try {
+            const response = await fetch(`/api/v1/portal/${id}/`, {
+                method: 'PATCH',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                },
+                body: payload,
+            });
+
+            if (!response.ok) {
+                onError(response);
+                return;
+            }
+
+            $('#modal-edit').modal('hide');
+            showSwal('success', 'Berhasil', 'Data giat berhasil diperbarui!');
+
+            DT.refresh();
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    const editData = async (id) => {
+        try {
+            const response = await fetch(`/api/v1/portal/${id}/`);
+            if (!response.ok) throw new Error('Gagal mengambil data');
+
+            const data = await response.json();
+
+            // Isi form dengan data yang diambil
+            $('#modal-edit #edit-id').val(data.id);
+            $('#modal-edit #judul').val(data.judul);
+            $('#modal-edit #konten').val(data.konten);
+            $('#modal-edit #tipe').val(data.tipe);
+            $('#modal-edit #waktu').val(data.date);
+            $('#modal-edit #bersama').val(data.accompany);
+            $('#modal-edit #lokasi').val(data.location);
+
+            // Tampilkan modal
+            $('#modal-edit').modal('show');
+        } catch (error) {
+            console.error('Terjadi kesalahan:', error);
+            alert('Gagal mengambil data, silakan coba lagi.');
+        }
+    };
+
+
+    const hapusData = async (id) => {
+        const apiUrl = '/api/v1/portal/';
+        const confirmation = await showSwalConfirm('Apakah anda yakin', `Data <b>giat</b> akan dihapus!`);
+
+        if (!confirmation.isConfirmed) return;
+
+        showSwalLoading();
+
+        try {
+            const response = await fetch(`${apiUrl}${id}/`, {
+                method: 'DELETE',
+                headers: {
+                    'X-CSRFToken': '{{ csrf_token }}',
+                },
+            });
+
+            if (!response.ok) {
+                onError(response);
+                return;
+            }
+
+            showSwal('success', 'Berhasil', 'Data giat <b>berhasil</b> dihapus!');
+
+            DT.refresh();
+        } catch (error) {
+            onError(error);
+        }
+    };
+
+    const DT = function () {
+        let tablePortal, dtPortal = null;
+
+        const formatDate = (date) => moment(date).format('dddd, DD MMMM YYYY - HH:mm:ss');
+
+        const initTable = function () {
+            const tableId = '#tablePortal';
+            const apiUrl = '/api/v1/portal/?format=datatables';
+
+            const tempTable = $(tableId).DataTable({
+                searchDelay: 500,
+                processing: true,
+                serverSide: true,
+                ajax: {
+                    url: apiUrl,
+                },
+                columns: [
+                    { data: null, className: 'text-center', render: (data, type, row, meta) => meta.row + 1 },
+                    {
+                        data: 'gambar', className: 'text-center', render: (data, type, row, meta) => {
+                            if (data) {
+                                return `<img src="${data}" width="100" height="100" />`;
+                            } else {
+                                return `<img src="/assets/images/placeholder.png" width="100" height="100" />`;
+                            }
+                        }
+                    },
+                    { data: 'judul', className: 'text-center', render: (data, type, row, meta) => data },
+                    { data: 'accompany', className: 'text-center', render: (data, type, row, meta) => data },
+                    { data: 'date', className: 'text-center', render: (data, type, row, meta) => data },
+                    {
+                        data: 'id', className: 'text-center', render: function (data, type, row, meta) {
+                            const obj = row;
+
+                            return `
+                            <div class="">
+                                <a href="/portal" target="_blank" class="text-white badge mb-1 bg-primary d-block">
+                                    <i class="fas text-white fa-eye me-2"></i>
+                                    Detail
+                                </a>
+                                    <a href="javascript:;" class="text-white badge mb-1 bg-success d-block" onclick="editData(${row.id})">
+                                    <i class="fas text-white fa-edit me-2"></i>
+                                    Edit
+                                </a>
+                                <a href="javascript:;" class="text-white badge mb-1 bg-danger d-block" onclick="hapusData(${row.id})">
+                                    <i class="fas text-white fa-trash-alt me-2"></i>
+                                    Hapus
+                                </a>
+                            </div>
+                        `;
+                        }
+                    },
+                ]
+            });
+
+            dtPortal = tempTable;
+            tablePortal = tempTable.$;
+            dtPortal.on('draw', () => KTMenu.createInstances());
+        };
+
+        return {
+            init: () => initTable(),
+            refresh: () => dtPortal.ajax.reload()
+        };
+    }();
+
+    KTUtil.onDOMContentLoaded(() => DT.init());
+</script>
+<script>
+    function App() {
+        const self = this;
+
+        self.form = reactive({
+            judul: '',
+            konten: '',
+            gambar: null,
+            waktu: '',
+            bersama: '',
+            tipe: '',
+            lokasi: '',
+        });
+
+            self.handleFileChange = (e) => {
+                self.form.gambar = e.target.files[0];
+            };
+
+            self.resetForm = () => {
+                self.form.judul = '';
+                self.form.konten = '';
+                self.form.gambar = null;
+                self.form.date = '';
+                self.form.accompany = '';
+                self.form.tipe = '';
+                self.form.location = '';
+            };
+
+            self.handleSubmit = async () => {
+                const formData = new FormData();
+                formData.append('judul', self.form.judul);
+                formData.append('tipe', self.form.tipe);
+                formData.append('konten', self.form.konten);
+                formData.append('date', self.form.date);
+                formData.append('accompany', self.form.accompany);
+                formData.append('location', self.form.location);
+                if (self.form.gambar) {
+                    formData.append('gambar', self.form.gambar);
+                }
+
+                console.log('Payload:', Object.fromEntries(formData));
+
+                const onError = (data) => {
+                    console.error(data);
+                    showSwal('error', 'Terjadi Kesalahan', `Data giat <b>gagal</b> disimpan!`);
+                };
+
+                try {
+                    const response = await fetch('/api/v1/portal/', {
+                        method: 'POST',
+                        headers: {
+                            'X-CSRFToken': CSRF_TOKEN,
+                        },
+                        body: formData,
+                    });
+
+                        if (response.ok) {
+                        const data = await response.json();
+                        showSwal('success', 'Berhasil', `Data giat telah <b>berhasil</b> disimpan!`);
+                        self.resetForm();
+                        DT.refresh()
+                    } else {
+                        const error = await response.json();
+                        onError(error);
+                    }
+                } catch (error) {
+                    onError(error);
+                }
+            };
+
+        return reactive(self);
+    }
+
+    const app = createApp({
+        setup() {
+            return new App();
+        }
+    }).mount('#kt_app_content_container');
+</script>
+{% endblock %}

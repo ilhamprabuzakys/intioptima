@@ -1,0 +1,50 @@
+{% load i18n %}
+
+<section class="sc-hero-section ptb-120 position-relative overflow-hidden z-1"
+    style="background: linear-gradient(101.61deg, #0b9743 3.52%, #34a949 97.73%);">
+    <img src="{% static 'assets/home/img/software-company/hero-curve-line.png' %}" alt="curve line"
+        class="position-absolute end-0 top-0 z--1 d-none d-lg-block">
+    <img src="{% static 'assets/home/img/software-company/section-line.png' %}" alt="section line" class="position-absolute z--1 start-50 top-0 translate-middle-x" style="opacity: 0.2">
+    <img src="{% static 'assets/home/img/software-company/prism.png' %}" alt="prism"
+        class="position-absolute prism z--1">
+    <img src="{% static 'assets/home/img/software-company/coin.png' %}" alt="coin" class="position-absolute coin z--1">
+    <!-- <div
+        class="position-absolute bottom-0 start-0 z-1 w-100 bg-gradient"></div> -->
+
+    <img src="{% static 'assets/home/img/software-company/hero-bg-shape.png' %}" alt="bg shape"
+        class="position-absolute bottom-0 start-0 z-1 w-100">
+    <img src="{% static 'assets/home/img/software-company/hero-line.png' %}" alt="hero line"
+        class="position-absolute hero-line bottom-0 translate-middle-x z-1">
+    <span class="skew-1 position-absolute"></span>
+    <span class="skew-2 position-absolute"></span>
+    <div class="container">
+        <div class="row g-4 align-items-center justify-content-between">
+            <div class="col-lg-6">
+                <div class="sc-hero-content">
+                    <h1 class="mb-4 text-white display-5 fw-bold">{% trans "Artificial Intelligence pada Pelayanan Publik" %}</h1>
+                    <p class="mb-5 text-white">
+                        {% trans "Kecerdasan Buatan (Artificial Intelligence atau AI) telah menjadi elemen kunci dalam transformasi layanan publik di seluruh dunia." %}
+                        <b>AI</b>
+                        {% trans "telah diadopsi dalam sektor layanan publik, termasuk analisis data cerdas," %}
+                        <b>chatbot</b>,
+                        {% trans "pengolahan bahasa alami, dan sistem rekomendasi." %}
+                        {% trans "Implementasi" %}
+                        <b>AI</b>
+                        {% trans "dalam layanan publik membantu peningkatan kecepatan respon, pengambilan keputusan yang lebih akurat, dan penghematan anggaran." %}
+                    </p>
+                    <a href="/portfolio" class="btn btn-warning">
+                        <i class="fas fa-arrow-right me-2"></i>
+                        {% trans "Lihat produk kami" %}
+                    </a>
+                </div>
+            </div>
+            <div class="col-xl-5 col-lg-6">
+                <div class="sc-hero-right position-relative mt-5 mt-lg-0">
+                    <img src="{% static 'assets/images/products/sosmed.png' %}" alt="not found" class="img-fluid py-10">
+                    <img src="{% static 'assets/home/img/software-company/circle-shape-lg.png' %}" alt="shape"
+                        class="position-absolute z--1 w-100 hero-circle-shape">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

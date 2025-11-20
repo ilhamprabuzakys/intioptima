@@ -1,0 +1,112 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block hero %}
+<section class="page-header position-relative overflow-hidden bg-company text-white pt-100 pb-5">
+  <div class="container">
+      <div class="row">
+          <div class="col-lg-8 col-md-12">
+              <h1 class="display-5 fw-bold text-white">{% trans "Layanan Publik" %}</h1>
+              <p class="lead">Chat dengan kami untuk menanyakan informasi lebih lanjut mengenai website ini atau lainnya.</p>
+          </div>
+      </div>
+      <div class="bg-circle rounded-circle circle-shape-3 position-absolute bg-warning right-5"></div>
+  </div>
+</section>
+{% endblock hero %}
+
+{% block content %}
+<div id="app" class="container mt-5" style="margin-bottom: 10rem">
+  <!-- Chat Section -->
+  <div class="card shadow-sm rounded-4">
+    <div class="card-header bg-success text-white fw-bold">
+      Chat Publik dengan AI
+    </div>
+    <div class="card-body" style="height: 400px; overflow-y: auto">
+      <div v-for="(chat, index) in chats" :key="index" class="mb-3">
+        <div v-if="chat.sender === 'user'" class="d-flex justify-content-end">
+          <div class="bg-success text-white rounded-3 px-3 py-2" style="max-width: 75%">
+            <small class="d-block fw-bold mb-1">Anda</small>
+            <span>[[ chat.message ]]</span>
+          </div>
+        </div>
+        <div v-else class="d-flex justify-content-start">
+          <div class="bg-light border rounded-3 px-3 py-2" style="max-width: 75%">
+            <small class="d-block fw-bold mb-1">AI</small>
+            <span>[[ chat.message ]]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer">
+      <form @submit.prevent="sendMessage" class="d-flex">
+        <input v-model="inputMessage" type="text" class="form-control me-2" placeholder="Tulis pesan..." />
+        <button type="submit" class="btn btn-success">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+</div>
+{% endblock content %}
+
+{% block js %}
+<script>
+  const { ref, onMounted, createApp } = Vue;
+
+  createApp({
+    delimiters: ['[[', ']]'],
+    setup() {
+      const inputMessage = ref('');
+      const chats = ref([
+        { sender: 'ai', message: 'Halo! Silakan ajukan pertanyaan kepada saya 😊' }
+      ]);
+
+      const sendMessage = async () => {
+        const trimmed = inputMessage.value.trim();
+        if (!trimmed) return;
+
+        // Tambah pesan user
+        chats.value.push({ sender: 'user', message: trimmed });
+
+        // Kosongkan input
+        inputMessage.value = '';
+
+        // Tambah loading sementara
+        chats.value.push({ sender: 'ai', message: 'Sedang mengetik...' });
+
+        try {
+          const response = await fetch('/api/v1/public/service/ask', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+            body: JSON.stringify({ message: trimmed })
+          });
+
+          const res = await response.json();
+
+          console.log(res);
+
+          // Hapus "sedang mengetik"
+          chats.value.pop();
+
+          // Tambahkan respons AI
+          chats.value.push({ sender: 'ai', message: res.reply });
+        } catch (e) {
+          chats.value.pop();
+          chats.value.push({ sender: 'ai', message: 'Terjadi kesalahan. Coba lagi nanti.' });
+        }
+      };
+
+
+      return {
+        chats,
+        inputMessage,
+        sendMessage
+      };
+
+    }
+  }).mount('#app');
+</script>
+{% endblock js %}

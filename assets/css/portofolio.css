@@ -1,0 +1,104 @@
+body {
+  background-color: #ffffff;
+  margin: 0;
+  font-family: "Open Sans", sans-serif;
+}
+
+.main-container {
+  background-color: #058c42;
+}
+
+.navbar {
+  background-color: #058c42;
+  padding: 16px 0;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  font-size: 1.5rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  margin-left: 0 !important;
+  padding-left: 0 !important;
+}
+
+.logo-img {
+  width: 45px;
+  height: auto;
+}
+
+.logo-text {
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  margin-left: 10px;
+  letter-spacing: 1px;
+}
+
+.navbar-nav .nav-link {
+  color: #fff;
+  font-weight: 500;
+  font-size: 13px;
+  margin-right: 5px;
+  transition: color 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #2e21dd;
+}
+
+.navbar-nav .nav-link.active {
+  color: #ffffff !important;
+  font-weight: bold;
+}
+
+.navbar-nav .nav-link.masukan {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.navbar-nav .nav-link.masukan:hover {
+  color: #2e21dd;
+}
+
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+.navbar-toggler:hover {
+  background-color: transparent;
+}
+
+.d-flex {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.kasih-jarak {
+  min-height: 110px;
+}
+
+.integration-logo {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-grow-1 {
+  flex-grow: 1;
+  flex-basis: 70%;
+  max-width: 100%;
+  min-width: 420px;
+}
+
+.custom-margin-left {
+  margin-left: 8.5rem;
+}

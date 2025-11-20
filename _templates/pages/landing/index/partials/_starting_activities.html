@@ -1,0 +1,119 @@
+{% load i18n %}
+
+<section class="sc-hero-section ptb-120 position-relative overflow-hidden z-1"
+    style="background: linear-gradient(101.61deg, #0b9743 3.52%, #34a949 97.73%);">
+    <img src="{% static 'assets/home/img/software-company/hero-curve-line.png' %}" alt="curve line"
+        class="position-absolute end-0 top-0 z--1 d-none d-lg-block">
+    <img src="{% static 'assets/home/img/software-company/section-line.png' %}" alt="section line" class="position-absolute z--1 start-50 top-0 translate-middle-x" style="opacity: 0.2">
+    <img src="{% static 'assets/home/img/software-company/prism.png' %}" alt="prism"
+        class="position-absolute prism z--1">
+    <img src="{% static 'assets/home/img/software-company/coin.png' %}" alt="coin" class="position-absolute coin z--1">
+    <div
+        class="position-absolute bottom-0 start-0 z-1 w-100 bg-gradient"></div>
+
+
+    <img src="{% static 'assets/home/img/software-company/hero-line.png' %}" alt="hero line"
+        class="position-absolute hero-line bottom-0 translate-middle-x z-1">
+    <span class="skew-1 position-absolute"></span>
+    <span class="skew-2 position-absolute"></span>
+    <div class="container">
+            <div class="row justify-content-center">
+            <div class="col-md-10 col-lg-6">
+                <div class="section-heading text-center" data-aos="fade-up">
+                    <h4 class="h5 text-warning">{% trans "Update Terbaru" %}</h4>
+                    <h2 class="text-white">{% trans "Giat Perusahaan" %}</h2>
+                    <p class="text-white">{% trans "Berikut merupakan update terbaru dari perusahaan kami" %}</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12 d-flex justify-content-center">
+                <div class="position-relative w-xl-50 w-lg-75 w-md-75 w-75">
+                    <div class="swiper activitiesSwiper">
+                        <div class="swiper-wrapper">
+                          <div class="swiper-slide" v-for="(item, index) in data" :key="index">
+
+                            <!-- Tipe TEXT -->
+                            <div
+                              v-if="item.type === 'text'"
+                              class="border-0 p-5 rounded-custom position-relative overflow-hidden"
+                            >
+                              <img
+                                src="assets/assets/home/img/testimonial/quotes-dot.svg"
+                                alt="quotes"
+                                width="100"
+                                class="img-fluid position-absolute left-0 z--1 p-3"
+                                style="bottom: -90px"
+                              />
+                              <blockquote>
+                                <h7 class="" v-text="item.title"></h7>
+                                <div class="mt-3">
+                                  <i class="fas fa-users me-0"></i>
+                                  {% trans "Bersama" %} :
+                                  <span class="text-muted" v-text="item.desc.bersama"></span><br />
+                                  <i class="fas fa-clock me-1"></i>
+                                  {% trans "Waktu" %} :
+                                  <span class="text-muted" v-text="item.desc.waktu"></span><br />
+                                  <i class="fas fa-map-marker-alt me-2"></i>
+                                  {% trans "Lokasi" %} :
+                                  <span class="text-muted" v-text="item.desc.lokasi"></span><br />
+                                </div>
+                              </blockquote>
+                              <img
+                                src="assets/assets/home/img/testimonial/quotes.svg"
+                                alt="quotes"
+                                class="position-absolute right-0 bottom-0 z--1 pe-4 pb-4"
+                              />
+                            </div>
+
+                            <!-- Tipe PICTURE -->
+                            <div
+                              v-else-if="item.type === 'picture'"
+                              class="single-article border-0 rounded-custom position-relative overflow-hidden"
+                            >
+                              <a href="javascript:;" class="article-img mb-4">
+                                <img
+                                  :src="item.desc.src"
+                                  alt="picture"
+                                  class="img-fluid w-100 h-100px swiper-img"
+                                />
+                              </a>
+                              <div class="px-3">
+                                <blockquote>
+                                  <h6 v-text="item.title"></h6>
+                                  <div class="mt-3">
+                                    <i class="fas fa-users me-2"></i>
+                                    {% trans "Bersama" %} :
+                                    <span class="text-muted" v-text="item.desc.bersama"></span><br />
+                                    <i class="fas fa-clock me-2"></i>
+                                    {% trans "Waktu" %} :
+                                    <span class="text-muted" v-text="item.desc.waktu"></span><br />
+                                    <i class="fas fa-map-marker-alt me-2"></i>
+                                    {% trans "Lokasi" %} :
+                                    <span class="text-muted" v-text="item.desc.lokasi"></span><br />
+                                  </div>
+                                </blockquote>
+                                <img
+                                  src="assets/assets/home/img/testimonial/quotes.svg"
+                                  alt="quotes"
+                                  class="position-absolute right-0 bottom-0 z--1 pe-4 pb-4"
+                                />
+                              </div>
+                            </div>
+
+                          </div>
+                        </div>
+                    </div>
+
+                    <div class="swiper-nav-control">
+                        <span class="swiper-button-next" style="right: -55px"></span>
+                        <span class="swiper-button-prev" style="left: -55px"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</section>

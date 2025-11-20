@@ -1,0 +1,659 @@
+{% extends layout %}
+
+{% load i18n %}
+
+{% block hero %}
+<section-header title="{% trans 'Produk dan Jasa' %}"
+  desc="{% trans 'Berikut merupakan beberapa data produk dan jasa yang telah kami buat.' %}"></section-header>
+{% endblock hero %}
+
+{% block css %}
+  <style>
+    .custom-margin-left .client-logo {
+      min-height: 220px !important;
+      max-height: 220px !important;
+      min-width: 300px !important;
+      max-width: 300px !important;
+    }
+    .custom-margin-left .client-desc {
+      min-height: 220px !important;
+      max-height: 220px !important;
+      min-width: 500px !important;
+      max-width: 500px !important;
+    }
+    .custom-margin-left div.mt-3.d-flex {
+      align-items: center !important;
+    }
+  </style>
+{% endblock css %}
+
+{% block content %}
+<div class="container my-5">
+  <!-- Portofolio -->
+
+  <!-- Midori -->
+  <product-card-item title="Midori Tech Global" logo-src="{% static 'images/midori.png' %}" job-count="1" modal-target="#jobListMidori"></product-card-item>
+
+  <!-- Modal untuk Midori -->
+  <div class="modal fade" id="jobListMidori" tabindex="-1" aria-labelledby="jobListMidoriLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="jobListMidoriLabel">
+            {% trans "Daftar Pekerjaan" %} - Midori Tech Global
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Pilihan Tahun -->
+          <div class="mb-3">
+            <label for="yearSelectMidori" class="form-label"><strong>{% trans "Pilih Tahun" %}:</strong></label>
+            <select id="yearSelectMidori" class="form-select" onchange="filterJobsByYearMidori()">
+              <option value="all">{% trans "Semua Tahun" %}</option>
+              <option value="2025">2025</option>
+            </select>
+          </div>
+
+          <!-- {% trans "Daftar Pekerjaan" %} -->
+          <ul class="list-group" id="jobListMidoritems">
+            <li class="list-group-item" data-year="2025">
+              Pembuatan Landing Page Website Midori Tech Global
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts untuk Midori -->
+  <script>
+    function filterJobsByYearMidori() {
+      let selectedYear = document.getElementById("yearSelectMidori").value;
+      let jobs = document.querySelectorAll(
+        "#jobListMidoriItems .list-group-item"
+      );
+
+      jobs.forEach((job) => {
+        if (
+          selectedYear === "all" ||
+          job.getAttribute("data-year") === selectedYear
+        ) {
+          job.style.display = "block";
+        } else {
+          job.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+  <!-- Badan Narkotika Nasional -->
+  <product-card-item title="Badan Narkotika Nasional" logo-src="{% static 'images/bnn.png' %}" job-count="14" modal-target="#jobListBNN"></product-card-item>
+
+  <!-- Modal untuk BNN -->
+  <div class="modal fade" id="jobListBNN" tabindex="-1" aria-labelledby="jobListBNNLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="jobListBNNLabel">
+            {% trans "Daftar Pekerjaan" %} - BNN
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Pilihan Tahun -->
+          <div class="mb-3">
+            <label for="yearSelectBNN" class="form-label"><strong>{% trans "Pilih Tahun" %}:</strong></label>
+            <select id="yearSelectBNN" class="form-select" onchange="filterJobsByYearBNN()">
+              <option value="all">{% trans "Semua Tahun" %}</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2024">2024</option>
+            </select>
+          </div>
+
+          <!-- {% trans "Daftar Pekerjaan" %} -->
+          <ul class="list-group" id="jobListBNNItems">
+            <li class="list-group-item" data-year="2024">
+              Pengelolaan Website Cegah Narkoba T.A 2024
+            </li>
+            <li class="list-group-item" data-year="2022">
+              Peningkatan Fungsi Website Cegah Narkoba
+            </li>
+            <li class="list-group-item" data-year="2022">
+              Pekerjaan Pelatihan SIDEPE
+            </li>
+            <li class="list-group-item" data-year="2022">
+              Pengelolaan Website Cegah Narkoba T.A 2022
+            </li>
+            <li class="list-group-item" data-year="2022">
+              Pengadaan Pengembangan Sistem Informasi Manajemen Pegawai BNN
+            </li>
+            <li class="list-group-item" data-year="2022">
+              Pembuatan Sistem dan Aplikasi Informasi Deputi Pencegahan
+              (SIDEPE)
+            </li>
+            <li class="list-group-item" data-year="2021">
+              Pengelolaan Website Rean Termin 1
+            </li>
+            <li class="list-group-item" data-year="2021">
+              Pengelolaan Website Cegah Narkoba Termin 1
+            </li>
+            <li class="list-group-item" data-year="2021">
+              Pengelolaan Website Rean Termin 2
+            </li>
+            <li class="list-group-item" data-year="2021">
+              Pengelolaan Website Cegah Narkoba Termin 2
+            </li>
+            <li class="list-group-item" data-year="2021">
+              Pengadaan Aplikasi Manajemen Klinik
+            </li>
+            <li class="list-group-item" data-year="2021">
+              Pengelolaan Website Cegah Narkoba T.A 2021
+            </li>
+            <li class="list-group-item" data-year="2021">
+              Pengadaan Pengembangan Sistem Informasi Pegawai BNN
+            </li>
+            <li class="list-group-item" data-year="2021">
+              Pengelolaan Website Rean T.A 2021
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts untuk BNN -->
+  <script>
+    function filterJobsByYearBNN() {
+      let selectedYear = document.getElementById("yearSelectBNN").value;
+      let jobs = document.querySelectorAll(
+        "#jobListBNNItems .list-group-item"
+      );
+
+      jobs.forEach((job) => {
+        if (
+          selectedYear === "all" ||
+          job.getAttribute("data-year") === selectedYear
+        ) {
+          job.style.display = "block";
+        } else {
+          job.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+  <!-- RSUP DR. Mohammad Hoesin Palembang -->
+  <product-card-item title="RSUP DR. Mohammad Hoesin Palembang" logo-src="{% static 'images/RSMH.ico' %}" job-count="3" modal-target="#jobListRSMH"></product-card-item>
+
+  <!-- Modal untuk RSUP -->
+  <div class="modal fade" id="jobListRSMH" tabindex="-1" aria-labelledby="jobListRSMHLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="jobListRSMHLabel">
+            {% trans "Daftar Pekerjaan" %} - RSMH
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Pilihan Tahun -->
+          <div class="mb-3">
+            <label for="yearSelectRSMH" class="form-label"><strong>{% trans "Pilih Tahun" %}:</strong></label>
+            <select id="yearSelectBNN" class="form-select" onchange="filterJobsByYearRSMH()">
+              <option value="2021">2021</option>
+            </select>
+          </div>
+          <ul class="list-group">
+            <li class="list-group-item">
+              Harware E-KTP Reader termasuk Software
+            </li>
+            <li class="list-group-item">
+              Layanan Sistem Informasi Pendataan Kehadiran Berbasis Mobile
+              Menggunakan Teknologi Face Recognition
+            </li>
+            <li class="list-group-item">
+              Pengadaan Mesin Anjungan Mandiri (APM) Reg-Online
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RSOMH Bukit Tinggi -->
+  <product-card-item title="RSOMH Bukit Tinggi" logo-src="{% static 'images/RSMH.ico' %}" job-count="2" modal-target="#jobListRSOMH"></product-card-item>
+
+  <!-- Modal untuk RSOMH -->
+  <div class="modal fade" id="jobListRSOMH" tabindex="-1" aria-labelledby="jobListRSOMHLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="jobListRSMHLabel">
+            {% trans "Daftar Pekerjaan" %} - RSOMH Bukit Tinggi
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Pilihan Tahun -->
+          <div class="mb-3">
+            <label for="yearSelectRSOMH" class="form-label"><strong>{% trans "Pilih Tahun" %}:</strong></label>
+            <select id="yearSelectRSOMH" class="form-select" onchange="filterJobsByYearRSMH()">
+              <option value="2021">2021</option>
+            </select>
+          </div>
+          <ul class="list-group" id="jobListRSOMHItems">
+            <li class="list-group-item" data-year="2021">
+              E KTP Reader 5 Unit
+            </li>
+            <li class="list-group-item" data-year="2021">
+              Lisensi Firewall Jaringan
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lemhanas -->
+  <product-card-item title="Lemhanas Ketahanan Nasional RI" logo-src="{% static 'images/tdm.png' %}" job-count="7" modal-target="#jobListLemhanas"></product-card-item>
+
+  <!-- Modal untuk Lemhanas -->
+  <div class="modal fade" id="jobListLemhanas" tabindex="-1" aria-labelledby="jobListLemhanasLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="jobListLemhanasLabel">
+            {% trans "Daftar Pekerjaan" %} - Lemhanas
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Pilihan Tahun -->
+          <div class="mb-3">
+            <label for="yearSelectLemhanas" class="form-label"><strong>{% trans "Pilih Tahun" %}:</strong></label>
+            <select id="yearSelectLemhanas" class="form-select" onchange="filterJobsByYearLemhanas()">
+              <option value="all">{% trans "Semua Tahun" %}</option>
+              <option value="2021">2021</option>
+              <option value="2022">2022</option>
+              <option value="2023">2023</option>
+            </select>
+          </div>
+
+          <!-- {% trans "Daftar Pekerjaan" %} -->
+          <ul class="list-group" id="jobListLemhanasItems">
+            <li class="list-group-item" data-year="2022">
+              Pengadaan Jasa Pemeliharaan Aplikasi Tunjangan Kinerja Lemhannas
+              RI T.A 2022
+            </li>
+            <li class="list-group-item" data-year="2022">
+              Pemeliharaan Aplikasi Email Lemhannas RI T.A 2022
+            </li>
+            <li class="list-group-item" data-year="2023">
+              Pengadaan Jasa Pemeliharaan Aplikasi E-Peserta Lemhannas RI T.A
+              2023
+            </li>
+            <li class="list-group-item" data-year="2023">
+              Pengadaan Jasa Pemeliharaan Aplikasi TUNKIN Lemhannas RI T.A
+              2023
+            </li>
+            <li class="list-group-item" data-year="2021">
+              Pembangunan Sistem Informasi Penguatan Pengawasan Lemhannas RI
+              T.A 2021
+            </li>
+            <li class="list-group-item" data-year="2021">
+              Pekerjaan Pengadaan Jasa Evaluasi Road Map TIK 2019-2024
+              Lemhannas RI T.A 2021
+            </li>
+            <li class="list-group-item" data-year="2021">
+              Pengadaan Jasa Pemeliharaan Aplikasi E-Learning Lemhannas RI T.A
+              2024
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script untuk Lehmanas -->
+  <script>
+    function filterJobsByYearLemhanas() {
+      let selectedYear = document.getElementById("yearSelectLemhanas").value;
+      let jobs = document.querySelectorAll(
+        "#jobListLemhanasItems .list-group-item"
+      );
+
+      jobs.forEach((job) => {
+        if (
+          selectedYear === "all" ||
+          job.getAttribute("data-year") === selectedYear
+        ) {
+          job.style.display = "block";
+        } else {
+          job.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+  <!-- Rumkital -->
+  <product-card-item title="RUMKITAL DR. MINTOHARDJO" logo-src="{% static 'images/rumkital.jpg' %}" job-count="1" modal-target="#jobListRumkital"></product-card-item>
+
+  <!-- Modal untuk Rumkital -->
+  <div class="modal fade" id="jobListRumkital" tabindex="-1" aria-labelledby="jobListRumkitalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="jobListRumkitalLabel">
+            {% trans "Daftar Pekerjaan" %} - RUMKITAL DR. MINTOHARDJO
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Pilihan Tahun -->
+          <div class="mb-3">
+            <label for="yearSelectRumkital" class="form-label"><strong>{% trans "Pilih Tahun" %}:</strong></label>
+            <select id="yearSelectRumkital" class="form-select" onchange="filterJobsByYearRumkital()">
+              <option value="2021">2021</option>
+            </select>
+          </div>
+          <!-- {% trans "Daftar Pekerjaan" %} -->
+          <ul class="list-group" id="jobListRumkitalItems">
+            <li class="list-group-item">
+              Pengadaan Infrastruktur Jaringan FO Managable & Intalasi
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PT. IMTEL SINERGI UTAMA -->
+  <product-card-item title="PT. IMTEL SINERGI UTAMA" logo-src="{% static 'images/imtel.png' %}" job-count="1" modal-target="#jobListImtel"></product-card-item>
+
+  <!-- Modal untuk PT. IMTEL SINERGI UTAMA -->
+  <div class="modal fade" id="jobListImtel" tabindex="-1" aria-labelledby="jobListImtelLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="jobListImtelLabel">
+            {% trans "Daftar Pekerjaan" %} - PT. IMTEL SINERGI UTAMA
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Pilihan Tahun -->
+          <div class="mb-3">
+            <label for="yearSelectImtel" class="form-label"><strong>{% trans "Pilih Tahun" %}:</strong></label>
+            <select id="yearSelectImtel" class="form-select" onchange="filterJobsByYearImtel()">
+              <option value="2021">2021</option>
+            </select>
+          </div>
+
+          <!-- {% trans "Daftar Pekerjaan" %} -->
+          <ul class="list-group" id="jobListImtelItems">
+            <li class="list-group-item" data-year="2021">
+              Traffic Counting Camera Ahsanta IPO-TRAF-CAM
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PT. BROTHERSINDO SAUDARA EMAS -->
+  <product-card-item title="PT. BROTHERSINDO SAUDARA EMAS" logo-src="{% static 'images/brother.png' %}" job-count="1" modal-target="#jobListBrother"></product-card-item>
+
+  <!-- Modal untuk PT. BROTHERSINDO SAUDARA EMAS -->
+  <div class="modal fade" id="jobListBrother" tabindex="-1" aria-labelledby="jobListBrotherLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="jobListBrotherLabel">
+            {% trans "Daftar Pekerjaan" %} - PT. BROTHERSINDO SAUDARA EMAS
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Pilihan Tahun -->
+          <div class="mb-3">
+            <label for="yearSelectBrother" class="form-label"><strong>{% trans "Pilih Tahun" %}:</strong></label>
+            <select id="yearSelectBrother" class="form-select" onchange="filterJobsByYearBrother()">
+              <option value="2021">2021</option>
+            </select>
+          </div>
+
+          <!-- {% trans "Daftar Pekerjaan" %} -->
+          <ul class="list-group" id="jobListBrotherItems">
+            <li class="list-group-item" data-year="2021">
+              Jasa Pemasangan Jasa Storage
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- PT. ASURANSI KERUGIAN JASA RAHARJA -->
+  <product-card-item title="PT. ASURANSI KERUGIAN JASA RAHARJA" logo-src="{% static 'images/jasara.png' %}" job-count="1" modal-target="#jobListJasaRaharja"></product-card-item>
+
+  <!-- Modal untuk PT. ASURANSI KERUGIAN JASA RAHARJA -->
+  <div class="modal fade" id="jobListJasaRaharja" tabindex="-1" aria-labelledby="jobListJasaRaharjaLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="jobListJasaRaharjaLabel">
+            {% trans "Daftar Pekerjaan" %} - PT. ASURANSI KERUGIAN JASA RAHARJA
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Pilihan Tahun -->
+          <div class="mb-3">
+            <label for="yearSelectJasaRaharja" class="form-label"><strong>{% trans "Pilih Tahun" %}:</strong></label>
+            <select id="yearSelectJasaRaharja" class="form-select" onchange="filterJobsByYearJasaRaharja()">
+              <option value="2022">2022</option>
+            </select>
+          </div>
+
+          <!-- {% trans "Daftar Pekerjaan" %} -->
+          <ul class="list-group" id="jobListJasaRaharjaItems">
+            <li class="list-group-item" data-year="2022">
+              Pengembangan Aplikasi aProcurement Jasa Raharja
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PT. INFOMEDIA NUSANTARA -->
+  <product-card-item title="PT. INFOMEDIA NUSANTARA" logo-src="{% static 'images/infomedia.png' %}" job-count="2" modal-target="#jobListInfomedia"></product-card-item>
+
+  <!-- Modal untuk PT. INFOMEDIA NUSANTARA -->
+  <div class="modal fade" id="jobListInfomedia" tabindex="-1" aria-labelledby="jobListInfomediaLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="jobListInfomediaLabel">
+            {% trans "Daftar Pekerjaan" %} - PT. INFOMEDIA NUSANTARA
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Pilihan Tahun -->
+          <div class="mb-3">
+            <label for="yearSelectInfomedia" class="form-label"><strong>{% trans "Pilih Tahun" %}:</strong></label>
+            <select id="yearSelectInfomedia" class="form-select" onchange="filterJobsByYearInfomedia()">
+              <option value="all">{% trans "Semua Tahun" %}</option>
+              <option value="2021">2021</option>
+              <option value="2023">2023</option>
+            </select>
+          </div>
+
+          <!-- {% trans "Daftar Pekerjaan" %} -->
+          <ul class="list-group" id="jobListInfomediaItems">
+            <li class="list-group-item" data-year="2023">
+              Penyediaan Jasa Manage Service untuk LBS (Location Base System)
+              untuk Projek Jastel POLRI
+            </li>
+            <li class="list-group-item" data-year="2021">
+              Penyediaan Jasa Manage Service untuk LBS (Location Base System)
+              untuk Projek Jastel POLRI TA 2021
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts untuk Infomedia -->
+  <script>
+    function filterJobsByYearInfomedia() {
+      // Ambil nilai tahun yang dipilih dari dropdown
+      let selectedYear = document.getElementById("yearSelectInfomedia").value;
+
+      // Ambil semua item pekerjaan
+      let jobs = document.querySelectorAll(
+        "#jobListInfomediaItems .list-group-item"
+      );
+
+      // Loop melalui semua pekerjaan
+      jobs.forEach((job) => {
+        // Jika tahun yang dipilih adalah "all", tampilkan semua pekerjaan
+        if (
+          selectedYear === "all" ||
+          job.getAttribute("data-year") === selectedYear
+        ) {
+          job.style.display = "block";
+        } else {
+          job.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+
+<!-- PT. IMMOBI SOLUSI PRIMA -->
+    <product-card-item title="PT. IMMOBI SOLUSI PRIMA" logo-src="{% static 'images/immobi.png' %}" job-count="8" modal-target="#jobListImmobi"></product-card-item>
+
+  <!-- Modal untuk PT. IMMOBI SOLUSI PRIMA -->
+  <div class="modal fade" id="jobListImmobi" tabindex="-1" aria-labelledby="jobListImmobiLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="jobListImmobiLabel">
+            {% trans "Daftar Pekerjaan" %} - PT. IMMOBI SOLUSI PRIMA
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Pilihan Tahun -->
+          <div class="mb-3">
+            <label for="yearSelectImmobi" class="form-label"><strong>{% trans "Pilih Tahun" %}:</strong></label>
+            <select id="yearSelectImmobi" class="form-select" onchange="filterJobsByYearImmobi()">
+              <option value="2023">2023</option>
+            </select>
+          </div>
+
+          <!-- {% trans "Daftar Pekerjaan" %} -->
+          <ul class="list-group" id="jobListImmobiItems">
+            <li class="list-group-item" data-year="2022">
+              Pelatihan Transfer Knowledge Aplikasi E-Auction Immobi
+            </li>
+            <li class="list-group-item" data-year="2023">Cloud Rental</li>
+            <li class="list-group-item" data-year="2023">
+              Domain Spectrum-eauction.id
+            </li>
+            <li class="list-group-item" data-year="2023">
+              Tenaga Ahli E-Auction Immobi
+            </li>
+            <li class="list-group-item" data-year="2023">
+              FGD 1 Immobi (21 Agustus 2023- 1 September 2023)
+            </li>
+            <li class="list-group-item" data-year="2023">
+              FGD 2 Immobi (4 - 15 September 2023)
+            </li>
+            <li class="list-group-item" data-year="2023">
+              Perpanjangan Cloud Rental E-Auction Immobi
+            </li>
+            <li class="list-group-item" data-year="2023">
+              E-Auction Web Application
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSEK. DANA PENSIUN TELKOM -->
+  <product-card-item title="PERSEK. DANA PENSIUN TELKOM" logo-src="{% static 'images/Telkom.png' %}" job-count="1" modal-target="#jobListTelkom"></product-card-item>
+
+  <!-- Modal untuk PERSEK. DANA PENSIUN TELKOM -->
+  <div class="modal fade" id="jobListTelkom" tabindex="-1" aria-labelledby="jobListTelkomLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="jobListTelkomLabel">
+            {% trans "Daftar Pekerjaan" %} - PERSEK. DANA PENSIUN TELKOM
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <!-- Pilihan Tahun -->
+          <div class="mb-3">
+            <label for="yearSelectTelkom" class="form-label"><strong>{% trans "Pilih Tahun" %}:</strong></label>
+            <select id="yearSelectTelkom" class="form-select" onchange="filterJobsByYearTelkom()">
+              <option value="2021">2021</option>
+            </select>
+          </div>
+
+          <!-- {% trans "Daftar Pekerjaan" %} -->
+          <ul class="list-group" id="jobListTelkomItems">
+            <li class="list-group-item" data-year="2021">
+              Penyusunan IT Masterplan, Penyusunan Kebijakan IT Governance,
+              Data Governance
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endblock content %}
+
+  {% block js %}
+  <script>
+    const { ref, reactive, onMounted, createApp } = Vue;
+
+    function App() {
+      const self = this;
+
+      self.viewType = ref('one');
+
+      self.loading = ref(true);
+
+      self.data = ref([]);
+
+      onMounted(async () => {
+        const response = await axios('/api/v1/katalog/');
+        self.data.value = response.data.results;
+        self.loading.value = false;
+      });
+
+      return reactive(self);
+    }
+
+    const app = createApp({
+      delimiters: VUE_DELIMITERS,
+      setup() {
+        return new App();
+      }
+    })
+  </script>
+
+  {% include "layout/partials/landing-layout/components.html" %}
+  {% endblock js %}
